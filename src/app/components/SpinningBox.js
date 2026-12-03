@@ -22,7 +22,7 @@ export function SpinningBox({ scale, ...props }) {
       scale={clicked ? scale * 1.4 : scale * 1.2}
       onClick={() => click(!clicked)}
       onPointerOver={() => {hover(true); setIsHovering(true)}}
-      onPointerOut={() => hover(false)}>
+      onPointerOut={() => {hover(false); setIsHovering(false)}}>
       <boxGeometry />
       <meshStandardMaterial color={hovered ? 'hotpink' : 'indianred'} />
     </mesh>

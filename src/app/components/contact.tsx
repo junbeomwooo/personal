@@ -51,7 +51,7 @@ export default function Contact() {
 
       // Check email format
       if (!emailRegex.test(email)) {
-        window.alert("Please enter your message.");
+        window.alert("Please enter a valid email address.");
         return;
       }
 
@@ -120,10 +120,10 @@ export default function Contact() {
               <input
                 type="email"
                 name="email"
-                className="w-full xl:mt-4 h-10 bg-[#EAEBEF] dark:bg-[#121212]  focus:outline-none focus:border-none font-extralight hover:no-underline hoverable text-[11px] xl:text-base"
+                className="w-full xl:mt-4 h-10 bg-[#EAEBEF] dark:bg-[#121212]  focus:outline-none focus:border-none font-extralight hover:no-underline hoverable text-base"
                 placeholder={
                   locale === "en"
-                    ? "Enter your email address"
+                    ? "Enter your email"
                     : "Indtast din email"
                 }
               />
@@ -136,7 +136,7 @@ export default function Contact() {
               <input
                 type="text"
                 name="subject"
-                className="w-full xl:mt-4 h-10 bg-[#EAEBEF] dark:bg-[#121212]  focus:outline-none focus:border-none font-extralight hover:no-underline hoverable text-[11px] xl:text-base"
+                className="w-full xl:mt-4 h-10 bg-[#EAEBEF] dark:bg-[#121212]  focus:outline-none focus:border-none font-extralight hover:no-underline hoverable text-base"
                 placeholder={
                   locale === "en"
                     ? "Enter your subject"
@@ -152,7 +152,7 @@ export default function Contact() {
             </h3>
             <textarea
               name="message"
-              className="w-full h-[80px] mt-4 bg-[#EAEBEF] dark:bg-[#121212] focus:outline-none focus:border-none font-extralight overflow-auto hover:no-underline hoverable text-[11px] xl:text-base"
+              className="w-full h-[80px] mt-4 bg-[#EAEBEF] dark:bg-[#121212] focus:outline-none focus:border-none font-extralight overflow-auto hover:no-underline hoverable text-base"
               placeholder={
                 locale === "en"
                   ? "Enter your message"

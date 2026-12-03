@@ -59,7 +59,7 @@ export default function Header() {
               }}
               animate={{
                 y: 0,
-                opacity: 10,
+                opacity: 1,
               }}
               transition={{
                 ease: "easeOut",
@@ -89,7 +89,7 @@ export default function Header() {
                 }}
                 animate={{
                   y: 0,
-                  opacity: 10,
+                  opacity: 1,
                 }}
                 transition={{
                   ease: "easeOut",
@@ -123,7 +123,7 @@ export default function Header() {
                 }}
                 animate={{
                   y: 0,
-                  opacity: 10,
+                  opacity: 1,
                 }}
                 transition={{
                   ease: "easeOut",
@@ -132,35 +132,42 @@ export default function Header() {
               >
                 <button
                   className="p-1 sm:p-4 flex justify-center hoverable w-[48px] sm:w-[55px]"
+                  aria-label={
+                    currentTheme === "dark"
+                      ? "Switch to light mode"
+                      : "Switch to dark mode"
+                  }
                   onClick={() => {
                     setTheme(currentTheme === "dark" ? "light" : "dark");
                   }}
                 >
                   <AnimatePresence mode="wait" initial={false}>
                     {currentTheme === "dark" ? (
-                      <motion.div
+                      <motion.span
                         key="light"
+                        className="block"
                         initial={{ opacity: 1, rotate: 45 }}
                         animate={{ opacity: 1, rotate: 0 }}
                         exit={{ opacity: 0, rotate: -45 }}
                         transition={{ duration: 0.5 }}
                       >
-                        <button className="hoverable">
+                        <span className="inline-block hoverable">
                           <LuSunMedium className="w-5 h-5 sm:w-6 sm:h-6 hoverable" />
-                        </button>
-                      </motion.div>
+                        </span>
+                      </motion.span>
                     ) : (
-                      <motion.div
+                      <motion.span
                         key="dark"
+                        className="block"
                         initial={{ opacity: 0, rotate: -45 }}
                         animate={{ opacity: 1, rotate: 0 }}
                         exit={{ opacity: 0, rotate: 45 }}
                         transition={{ duration: 0.5 }}
                       >
-                        <button className="hoverable">
+                        <span className="inline-block hoverable">
                           <FaRegMoon className="w-5 h-5 hoverable" />
-                        </button>
-                      </motion.div>
+                        </span>
+                      </motion.span>
                     )}
                   </AnimatePresence>
                 </button>
@@ -175,7 +182,7 @@ export default function Header() {
               }}
               animate={{
                 y: 0,
-                opacity: 10,
+                opacity: 1,
               }}
               transition={{
                 ease: "easeOut",
@@ -183,40 +190,44 @@ export default function Header() {
               }}
               onAnimationComplete={() => setSecondAnimation(true)}
             >
-              <div
+              <button
                 onClick={() => setIsMenuOpen(!isMenuOpen)}
-                className="pt-4 pb-4 pl-1 sm:pl-4 hoverable"
+                className="block pt-4 pb-4 pl-1 sm:pl-4 hoverable"
+                aria-label={isMenuOpen ? "Close menu" : "Open menu"}
+                aria-expanded={isMenuOpen}
               >
                 <AnimatePresence mode="wait" initial={false}>
                   {isMenuOpen ? (
                     // X 아이콘 (메뉴가 열렸을 때)
-                    <motion.div
+                    <motion.span
                       key="close"
+                      className="block"
                       initial={{ opacity: 0, rotate: 45 }}
                       animate={{ opacity: 1, rotate: 0 }}
                       exit={{ opacity: 0, rotate: -45 }}
                       transition={{ duration: 0.3 }}
                     >
-                      <button className="hoverable">
+                      <span className="inline-block hoverable">
                         <IoClose className="w-9 h-9 sm:w-12 sm:h-12 hoverable" />
-                      </button>
-                    </motion.div>
+                      </span>
+                    </motion.span>
                   ) : (
                     // 햄버거 아이콘 (메뉴가 닫혔을 때)
-                    <motion.div
+                    <motion.span
                       key="open"
+                      className="block"
                       initial={{ opacity: 0, rotate: -45 }}
                       animate={{ opacity: 1, rotate: 0 }}
                       exit={{ opacity: 0, rotate: 45 }}
                       transition={{ duration: 0.3 }}
                     >
-                      <button className="hoverable">
+                      <span className="inline-block hoverable">
                         <BiCategory className="w-9 h-9 sm:w-12 sm:h-12 hoverable" />
-                      </button>
-                    </motion.div>
+                      </span>
+                    </motion.span>
                   )}
                 </AnimatePresence>
-              </div>
+              </button>
             </motion.div>
           </div>
         </div>

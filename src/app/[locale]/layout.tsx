@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import "../styles/globals.css";
 import { ThemeProvider } from "../context/theme-provider";
 import { getMessages } from "next-intl/server";
@@ -15,6 +15,12 @@ export const metadata: Metadata = {
   icons: {
     icon: "logo.png",
   },
+};
+
+// maximum-scale / user-scalable=no 는 넣지 않음: 사용자의 확대(접근성)를 막기 때문
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
 };
 
 export default async function RootLayout({
@@ -35,12 +41,6 @@ export default async function RootLayout({
 
   return (
     <html lang={locale}>
-      <head>
-        <meta
-          name="viewport"
-          content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
-        />
-      </head>
       <body>
         <ThemeProvider
           attribute="class"
