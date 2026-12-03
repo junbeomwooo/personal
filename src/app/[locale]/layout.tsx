@@ -13,7 +13,7 @@ export const metadata: Metadata = {
   title: "Junbeom Woo - Full Stack Developer",
   description: "Junbeom Woo's personal website",
   icons: {
-    icon: "logo.png",
+    icon: "/logo.png",
   },
 };
 
