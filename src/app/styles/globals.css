@@ -269,26 +269,18 @@ a {
   }
 }
 
-.swiper-pagination-bullet {
-  width: 10px;
-  height: 10px;
-  background-color: black;
-  border-radius: 100%;
+/* Swiper reads these variables, so the result no longer depends on
+   which stylesheet (globals.css or swiper's own CSS) loads last */
+:root {
+  --swiper-pagination-bullet-width: 10px;
+  --swiper-pagination-bullet-height: 10px;
+  --swiper-pagination-bullet-inactive-color: black;
+  --swiper-pagination-color: black; /* 활성화된 버튼의 색상 */
 }
 
-.swiper-pagination-bullet.swiper-pagination-bullet-active {
-  background-color: black; /* 활성화된 버튼의 색상을 변경 */
-}
-
-.dark .swiper-pagination-bullet {
-  width: 10px;
-  height: 10px;
-  background-color: white;
-  border-radius: 100%;
-}
-
-.dark .swiper-pagination-bullet.swiper-pagination-bullet-active {
-  background-color: white; /* 활성화된 버튼의 색상을 변경 */
+.dark {
+  --swiper-pagination-bullet-inactive-color: white;
+  --swiper-pagination-color: white;
 }
 
 /* Swiper.js : Navigation */
