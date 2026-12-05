@@ -14,6 +14,14 @@
     "hoverMe": "Peg på mig!"
   },
 
+  "Hero": {
+    "navLabel": "Portfolio sektioner",
+    "about1": "Fullstack udvikler",
+    "about2": "baseret i København.",
+    "about3": "# designbaggrund → UI/UX",
+    "contactHint": "# vælg en kanal"
+  },
+
   "Contact": {
     "subject": "Emne",
     "message": "Besked"

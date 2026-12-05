@@ -40,7 +40,7 @@ Moreover, in the portfolio section, you can find various projects I created as p
 │   ├── junbeomwoo.jpg
 │   ├── logo.png
 │   ├── nmp.png
-│   ├── resume.pdf
+│   ├── CV.pdf
 │   │       .
 │   │       .
 │   └──     .
@@ -68,10 +68,7 @@ Moreover, in the portfolio section, you can find various projects I created as p
 │   │   │   └── send-mail
 │   │   │       └── route.tsx
 │   │   ├── components
-│   │   │   ├── Computers.js
-│   │   │   ├── SpinningBox.js
 │   │   │   ├── about.tsx
-│   │   │   ├── background.js
 │   │   │   ├── contact.tsx
 │   │   │   ├── customCursor.tsx
 │   │   │   ├── header.tsx
@@ -79,16 +76,19 @@ Moreover, in the portfolio section, you can find various projects I created as p
 │   │   │   ├── main.tsx
 │   │   │   ├── mainContent.tsx
 │   │   │   ├── project.tsx
-│   │   │   └── secondBackground.tsx
+│   │   │   ├── secondBackground.tsx
+│   │   │   ├── terminalStack.module.css
+│   │   │   └── terminalStack.tsx
 │   │   ├── context
 │   │   │   ├── CursorContext.tsx
 │   │   │   └── theme-provider.tsx
 │   │   ├── fonts
-│   │   │   ├── AppleSDGothicNeo.ttc
 │   │   │   ├── Cascadia.ttf
 │   │   │   ├── GeistMonoVF.woff
 │   │   │   ├── GeistVF.woff
-│   │   │   └── Monaco.ttf
+│   │   │   ├── Monaco.ttf
+│   │   │   ├── Pretendard-LICENSE.txt
+│   │   │   └── Pretendard-Regular.subset.91.woff2
 │   │   └── styles
 │   │       └── globals.css
 │   ├── i18n
@@ -96,15 +96,7 @@ Moreover, in the portfolio section, you can find various projects I created as p
 │   │   └── routing.ts
 │   ├── middleware.ts
 │   └── types
-│       ├── globale.d.ts
 │       └── react-shuffle-text.d.ts
 ├── tailwind.config.ts
 └── tsconfig.json
 ```
-
-## License Information
-
-### MIT License
-This site is built using open-source software licensed under the 
-[MIT License](https://opensource.org/licenses/MIT).  
-Copyright (c) 2020 Paul Henschel. Modified by Junbeom Woo.

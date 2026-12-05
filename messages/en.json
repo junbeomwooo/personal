@@ -14,6 +14,14 @@
     "hoverMe": "Hover me!"
   },
 
+  "Hero": {
+    "navLabel": "Portfolio sections",
+    "about1": "Full-stack developer",
+    "about2": "based in Copenhagen.",
+    "about3": "# design background → UI/UX",
+    "contactHint": "# pick a channel"
+  },
+
   "Contact": {
     "subject": "Subject",
     "message": "Message"

@@ -53,7 +53,7 @@ export default function Project() {
               swiper.navigation.nextEl.classList.add("hoverable");
               swiper.navigation.prevEl.classList.add("hoverable");
             }}
-            className="absolute h-auto"
+            className="h-auto"
             onSlideChange={(e) => {
               if (e.activeIndex === 0) {
                 setTitle("WEATHER_APP");

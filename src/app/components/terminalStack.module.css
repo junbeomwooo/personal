@@ -1,0 +1,402 @@
+/* Hero background: floating terminal windows.
+   Colours live in CSS variables so light/dark only swaps values. */
+
+.root {
+  --bg: #f0d7b2;
+  --glow: rgba(255, 246, 228, 0.8);
+  --grid: rgba(150, 105, 50, 0.2);
+  --accent: #b23a0b;
+  --accent-ink: #ffffff;
+  --hover: #f97316;
+  --win-bg: rgba(255, 250, 241, 0.96);
+  --win-border: #dcc29b;
+  --bar-bg: #f6e7cf;
+  --bar-text: #735834;
+  --txt: #2a1d0e;
+  --dim: #735834;
+  --prompt: #b23a0b;
+  --code: #b45309;
+  --dot: #d9c6a4;
+  --shadow: rgba(120, 80, 30, 0.2);
+  --hover-glow: rgba(249, 115, 22, 0.22);
+  --cta-border: #e2c9a3;
+  --status-bg: #f6e7cf;
+  --status-ink: #1a1208;
+
+  position: absolute;
+  inset: 0;
+  height: 100dvh;
+  overflow: hidden;
+  isolation: isolate;
+  background-color: var(--bg);
+  /* --cx / --cy: centre of the window stack, set from JS */
+  background-image: radial-gradient(
+    ellipse 65% 75% at var(--cx, 68%) var(--cy, 45%),
+    var(--glow) 0%,
+    transparent 70%
+  );
+}
+
+:global(.dark) .root {
+  --bg: #000000;
+  --glow: rgba(18, 48, 26, 0.55);
+  --grid: rgba(136, 255, 105, 0.16);
+  --accent: #88ff69;
+  --accent-ink: #04100a;
+  --hover: #88ff69;
+  --win-bg: rgba(6, 13, 8, 0.94);
+  --win-border: #1f3a26;
+  --bar-bg: #0b1810;
+  --bar-text: #9fb3a5;
+  --txt: #d7e3da;
+  --dim: #7f9686;
+  --prompt: #88ff69;
+  --code: #f97316;
+  --dot: #3b4a3f;
+  --shadow: rgba(0, 0, 0, 0.7);
+  --hover-glow: rgba(136, 255, 105, 0.18);
+  --cta-border: #2f5a39;
+  --status-bg: #07110a;
+  --status-ink: #ffffff;
+}
+
+/* Dot grid that only shows around the windows and fades out towards the hero text */
+.dots {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: radial-gradient(var(--grid) 1px, transparent 1px);
+  background-size: 28px 28px;
+  -webkit-mask-image: radial-gradient(
+    ellipse 48% 62% at var(--cx, 70%) var(--cy, 47%),
+    #000 35%,
+    transparent 100%
+  );
+  mask-image: radial-gradient(
+    ellipse 48% 62% at var(--cx, 70%) var(--cy, 47%),
+    #000 35%,
+    transparent 100%
+  );
+}
+
+/* Fixed-size stage (820x760), scaled to the viewport from JS */
+.stage {
+  position: absolute;
+  width: 820px;
+  height: 760px;
+  transform-origin: top left;
+  font-family: Monaco, ui-monospace, Menlo, monospace;
+}
+
+/* --mx / --my: pointer position (-1..1), set on .stage from JS.
+   Each window moves by its depth, so near windows move more than far ones. */
+.win {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: var(--w);
+  transform-origin: top left;
+  transform: translate(
+      calc(var(--mx, 0) * var(--depth) * -28px),
+      calc(var(--my, 0) * var(--depth) * -20px)
+    )
+    scale(var(--s));
+  opacity: var(--o);
+  filter: blur(var(--b));
+  z-index: var(--z);
+  transition:
+    transform 0.4s cubic-bezier(0.2, 0.7, 0.2, 1),
+    opacity 0.25s,
+    filter 0.25s;
+  animation: pop 0.35s ease-out backwards;
+  animation-delay: var(--d);
+}
+
+/* Hovered / focused nav window comes forward, the rest dims */
+.nav:hover,
+.nav:focus-within {
+  --s: 1 !important;
+  --o: 1 !important;
+  --b: 0px !important;
+  --z: 30 !important;
+}
+
+.stage:has(.nav:hover, .nav:focus-within) .win:not(:hover):not(:focus-within) {
+  opacity: calc(var(--o) * 0.45);
+}
+
+.frame {
+  border: 1px solid var(--win-border);
+  border-radius: 10px;
+  background: var(--win-bg);
+  box-shadow: 0 24px 60px var(--shadow);
+  overflow: hidden;
+  animation: float 9s ease-in-out infinite;
+  animation-delay: var(--fd);
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
+}
+
+.nav:hover .frame,
+.nav:focus-within .frame {
+  border-color: var(--hover);
+  box-shadow:
+    0 0 0 1px var(--hover),
+    0 28px 70px var(--shadow),
+    0 0 48px var(--hover-glow);
+}
+
+.titleBar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--win-border);
+  background: var(--bar-bg);
+}
+
+.light {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--dot);
+  transition: background 0.2s;
+}
+
+.nav:hover .red,
+.nav:focus-within .red {
+  background: #ff5f57;
+}
+.nav:hover .yellow,
+.nav:focus-within .yellow {
+  background: #febc2e;
+}
+.nav:hover .green,
+.nav:focus-within .green {
+  background: #28c840;
+}
+
+.title {
+  margin-left: 8px;
+  font-size: 12px;
+  color: var(--bar-text);
+}
+
+/* Shortcut key, drawn as a key cap (thicker bottom edge) so it reads as "press me" */
+.tag {
+  margin-left: auto;
+  min-width: 20px;
+  padding: 1px 6px;
+  border: 1px solid var(--win-border);
+  border-bottom-width: 2px;
+  border-radius: 4px;
+  font-family: inherit;
+  font-size: 11px;
+  line-height: 14px;
+  text-align: center;
+  color: var(--bar-text);
+  transition:
+    color 0.2s,
+    border-color 0.2s;
+}
+
+.nav:hover .tag,
+.nav:focus-within .tag {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+.body {
+  padding: 14px 16px 16px;
+  font-size: 13px;
+  line-height: 21px;
+  white-space: pre;
+}
+
+/* Lines appear one after another, like a terminal booting */
+.ln {
+  opacity: 0;
+  /* hidden lines (and their links) can't be focused or clicked before they appear */
+  visibility: hidden;
+  /* linear, not steps(1): the end progress can be 0.99999.. and steps(1) rounds it to 0 */
+  animation: show 0.05s linear forwards;
+}
+
+.prompt {
+  color: var(--prompt);
+}
+.text {
+  color: var(--txt);
+}
+.dim {
+  color: var(--dim);
+}
+.code {
+  color: var(--code);
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.open {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 0 12px;
+  border: 1px solid var(--cta-border);
+  border-radius: 7px;
+  color: var(--accent);
+  font-size: 13px;
+  transition:
+    background 0.15s,
+    color 0.15s,
+    border-color 0.15s;
+}
+
+.open:hover {
+  background: var(--accent);
+  color: var(--accent-ink);
+  border-color: var(--accent);
+  text-decoration: none;
+}
+
+.open:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.arrow {
+  pointer-events: none;
+}
+
+.cursorLine {
+  margin-top: 10px;
+}
+
+.cursor {
+  display: inline-block;
+  width: 8px;
+  height: 15px;
+  vertical-align: -2px;
+  background: var(--prompt);
+  visibility: hidden;
+  animation: blink 1s steps(1) infinite;
+}
+
+.nav:hover .cursor,
+.nav:focus-within .cursor {
+  visibility: visible;
+}
+
+/* tmux-like status bar */
+.statusBar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--status-bg);
+  border-top: 1px solid var(--win-border);
+  font-family: Monaco, ui-monospace, Menlo, monospace;
+  font-size: 12px;
+  color: var(--bar-text);
+  z-index: 5;
+}
+
+.statusLeft {
+  display: flex;
+  align-items: stretch;
+  height: 100%;
+}
+
+.session {
+  display: flex;
+  align-items: center;
+  padding: 0 14px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-weight: 700;
+}
+
+.statusGroup {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 0 16px;
+}
+
+.active {
+  color: var(--status-ink);
+}
+
+/* Shortcut hint: only where a keyboard is likely and the bar has room for it */
+@media (hover: none), (max-width: 1023px) {
+  .keyHint {
+    display: none;
+  }
+}
+
+/* too narrow for the tmux bar on phones (portrait or landscape) */
+@media (max-width: 767px) {
+  .statusBar {
+    display: none;
+  }
+}
+
+@keyframes pop {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes show {
+  from {
+    opacity: 0;
+    visibility: hidden;
+  }
+  to {
+    opacity: 1;
+    visibility: visible;
+  }
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .win,
+  .frame,
+  .cursor {
+    animation: none;
+  }
+  .ln {
+    animation: none;
+    opacity: 1;
+    visibility: visible;
+  }
+  .win {
+    transition: opacity 0.25s;
+  }
+}
