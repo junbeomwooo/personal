@@ -11,7 +11,8 @@ export default function MainContent() {
   
   return (
 
-    <div className="absolute pl-[5%] top-[55%] sm:top-[46%] z-10">
+    // pointer-events-none: the text has nothing to click, so clicks pass through to the terminal windows behind it
+    <div className="absolute pl-[5%] top-[55%] sm:top-[46%] z-10 pointer-events-none">
       <div className="flex flex-col">
    
       <h1 className="text-[40px] sm:text-[62px] mb-2 sm:mb-4 font-medium leading-[60px]">JUNBEOM WOO</h1>
