@@ -68,10 +68,10 @@ export default function Header() {
               onAnimationComplete={() => setSecondAnimation(true)}
             >
               <button
-                className="font-apple hover:no-underline hoverable"
+                className="font-logo hover:no-underline hoverable"
                 onClick={() => router.push("/")}
               >
-                <h1 className="text-lg sm:text-xl hoverable font-bold">
+                <h1 className="text-lg sm:text-xl hoverable font-normal">
                   JUNBEOM WOO
                 </h1>
               </button>

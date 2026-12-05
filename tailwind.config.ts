@@ -11,7 +11,7 @@ const config: Config = {
     extend: {
       fontFamily: {
         monaco: ["Monaco", "sans-serif"],
-        apple: ["AppleSDGothicNeo", "sans-serif"],
+        logo: ["Pretendard", "sans-serif"],
       },
       colors: {
         background: "var(--background)",

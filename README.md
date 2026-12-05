@@ -83,11 +83,12 @@ Moreover, in the portfolio section, you can find various projects I created as p
 │   │   │   ├── CursorContext.tsx
 │   │   │   └── theme-provider.tsx
 │   │   ├── fonts
-│   │   │   ├── AppleSDGothicNeo.ttc
 │   │   │   ├── Cascadia.ttf
 │   │   │   ├── GeistMonoVF.woff
 │   │   │   ├── GeistVF.woff
-│   │   │   └── Monaco.ttf
+│   │   │   ├── Monaco.ttf
+│   │   │   ├── Pretendard-LICENSE.txt
+│   │   │   └── Pretendard-Regular.subset.91.woff2
 │   │   └── styles
 │   │       └── globals.css
 │   ├── i18n
