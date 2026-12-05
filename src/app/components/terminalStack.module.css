@@ -5,16 +5,16 @@
   --bg: #f0d7b2;
   --glow: rgba(255, 246, 228, 0.8);
   --grid: rgba(150, 105, 50, 0.2);
-  --accent: #c2410c;
+  --accent: #b23a0b;
   --accent-ink: #ffffff;
   --hover: #f97316;
   --win-bg: rgba(255, 250, 241, 0.96);
   --win-border: #dcc29b;
   --bar-bg: #f6e7cf;
-  --bar-text: #8a6f4a;
+  --bar-text: #735834;
   --txt: #2a1d0e;
-  --dim: #8a6f4a;
-  --prompt: #c2410c;
+  --dim: #735834;
+  --prompt: #b23a0b;
   --code: #b45309;
   --dot: #d9c6a4;
   --shadow: rgba(120, 80, 30, 0.2);
@@ -321,7 +321,8 @@
   color: var(--status-ink);
 }
 
-@media (max-width: 768px) {
+/* too narrow for the tmux bar on phones (portrait or landscape) */
+@media (max-width: 767px) {
   .statusBar {
     display: none;
   }

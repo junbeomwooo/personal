@@ -10,7 +10,8 @@ type Tone = "prompt" | "text" | "dim" | "code";
 interface WindowLink {
   href: string;
   label: string;
-  ariaLabel: string;
+  // extra words for screen readers, appended after the visible label
+  description?: string;
   kind: "page" | "file" | "external" | "mail";
 }
 
@@ -36,19 +37,32 @@ interface Layout {
 const STAGE_W = 820;
 const STAGE_H = 760;
 
-/** Fits the stage to the right of the hero text (or above it on mobile). */
+const HEADER_H = 80;
+
+/** Fits the stage next to the hero text, or above it on phones and portrait tablets. */
 function getLayout(vw: number, vh: number): Layout {
-  if (vw < 768) {
-    const scale = Math.max(0.3, Math.min((vw - 32) / STAGE_W, (vh * 0.52 - 80) / STAGE_H));
-    return { scale, left: (vw - STAGE_W * scale) / 2, top: 80 };
+  // Portrait phones and tablets have no room beside the text, but plenty above it.
+  // Landscape phones are the opposite (little height), so they use the side layout.
+  const stacked = vw < 1024 && vh >= vw;
+  if (stacked) {
+    // Must match the hero text position in mainContent.tsx (top-[55%] sm:top-[46%])
+    const heroTop = vh * (vw >= 640 ? 0.46 : 0.55);
+    const room = heroTop - HEADER_H - 24;
+    const scale = Math.max(0.3, Math.min(1, (vw - 32) / STAGE_W, room / STAGE_H));
+    return {
+      scale,
+      left: (vw - STAGE_W * scale) / 2,
+      top: HEADER_H + Math.max(0, (room - STAGE_H * scale) / 2),
+    };
   }
   const minLeft = Math.max(vw * 0.4, 540);
   const available = vw - minLeft - vw * 0.02;
   const scale = Math.max(0.3, Math.min(1.2, available / STAGE_W, (vh - 130) / STAGE_H));
   return {
     scale,
-    left: minLeft + (available - STAGE_W * scale) / 2,
-    top: Math.max(80, (vh - 30 - STAGE_H * scale) / 2 + 10),
+    // never let the stage run past the right edge, even when the 0.3 floor kicks in
+    left: Math.min(minLeft + (available - STAGE_W * scale) / 2, vw - STAGE_W * scale - 8),
+    top: Math.max(HEADER_H, (vh - 30 - STAGE_H * scale) / 2 + 10),
   };
 }
 
@@ -123,28 +137,28 @@ export default function TerminalStack() {
         title: "~/about", shortcut: "1",
         x: 120, y: 132, w: 360, depth: 0.55,
         lines: [["$ cat about.md", "prompt"], [t("about1")], [t("about2")], [t("about3"), "dim"]],
-        links: [{ href: "/about", label: "cd ~/about", ariaLabel: h("about"), kind: "page" }],
+        links: [{ href: "/about", label: "cd ~/about", description: h("about"), kind: "page" }],
       },
       {
         title: "~/projects", shortcut: "2",
         x: 440, y: 200, w: 340, depth: 0.85,
         lines: [["$ ls projects/", "prompt"], ["weather_app/   fotbold/"], ["unico/         nmp/"]],
-        links: [{ href: "/project", label: "cd ~/projects", ariaLabel: h("project"), kind: "page" }],
+        links: [{ href: "/project", label: "cd ~/projects", description: h("project"), kind: "page" }],
       },
       {
         title: "resume.pdf", shortcut: "3",
         x: 110, y: 378, w: 300, depth: 0.65,
         lines: [["$ open resume.pdf", "prompt"], ["CV · PDF", "dim"]],
-        links: [{ href: "/CV.pdf", label: "open resume.pdf", ariaLabel: h("resume"), kind: "file" }],
+        links: [{ href: "/CV.pdf", label: "open resume.pdf", description: h("resume"), kind: "file" }],
       },
       {
         title: "contact.sh", shortcut: "4",
         x: 460, y: 466, w: 320, depth: 1,
         lines: [["$ ./contact.sh", "prompt"], [t("contactHint"), "dim"]],
         links: [
-          { href: "https://github.com/junbeomwooo", label: "github", ariaLabel: "GitHub", kind: "external" },
-          { href: "https://www.linkedin.com/in/woojunbeom/", label: "linkedin", ariaLabel: "LinkedIn", kind: "external" },
-          { href: "mailto:junbeom2.woo@gmail.com", label: "mail", ariaLabel: "Email", kind: "mail" },
+          { href: "https://github.com/junbeomwooo", label: "github", kind: "external" },
+          { href: "https://www.linkedin.com/in/woojunbeom/", label: "linkedin", kind: "external" },
+          { href: "mailto:junbeom2.woo@gmail.com", label: "mail", kind: "mail" },
         ],
       },
       {
@@ -173,16 +187,18 @@ export default function TerminalStack() {
       </>
     );
     const className = `${styles.open} hoverable`;
+    // The accessible name starts with the visible text (WCAG 2.5.3), e.g. "cd ~/about (about)"
+    const ariaLabel = link.description ? `${link.label} (${link.description})` : undefined;
     if (link.kind === "page") {
       return (
-        <Link key={link.href} href={link.href} className={className} aria-label={link.ariaLabel}>
+        <Link key={link.href} href={link.href} className={className} aria-label={ariaLabel}>
           {content}
         </Link>
       );
     }
     const newTab = link.kind !== "mail" ? { target: "_blank", rel: "noopener noreferrer" } : {};
     return (
-      <a key={link.href} href={link.href} className={className} aria-label={link.ariaLabel} {...newTab}>
+      <a key={link.href} href={link.href} className={className} aria-label={ariaLabel} {...newTab}>
         {content}
       </a>
     );
@@ -215,7 +231,8 @@ export default function TerminalStack() {
               "--w": `${win.w}px`,
               "--depth": win.depth,
               "--s": (0.8 + win.depth * 0.2).toFixed(3),
-              "--o": (isNav ? 0.55 + win.depth * 0.45 : 0.25 + win.depth * 0.5).toFixed(2),
+              // link windows stay close to opaque so their text keeps 4.5:1 contrast
+              "--o": (isNav ? 0.85 + win.depth * 0.15 : 0.25 + win.depth * 0.5).toFixed(2),
               "--b": `${((1 - win.depth) * 2).toFixed(2)}px`,
               "--z": Math.round(win.depth * 10),
               "--d": winDelay,
