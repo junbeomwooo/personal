@@ -202,6 +202,8 @@
 /* Lines appear one after another, like a terminal booting */
 .ln {
   opacity: 0;
+  /* hidden lines (and their links) can't be focused or clicked before they appear */
+  visibility: hidden;
   /* linear, not steps(1): the end progress can be 0.99999.. and steps(1) rounds it to 0 */
   animation: show 0.05s linear forwards;
 }
@@ -337,9 +339,11 @@
 @keyframes show {
   from {
     opacity: 0;
+    visibility: hidden;
   }
   to {
     opacity: 1;
+    visibility: visible;
   }
 }
 
@@ -368,6 +372,7 @@
   .ln {
     animation: none;
     opacity: 1;
+    visibility: visible;
   }
   .win {
     transition: opacity 0.25s;

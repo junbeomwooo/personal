@@ -233,7 +233,8 @@ export default function TerminalStack() {
               "--s": (0.8 + win.depth * 0.2).toFixed(3),
               // link windows stay close to opaque so their text keeps 4.5:1 contrast
               "--o": (isNav ? 0.85 + win.depth * 0.15 : 0.25 + win.depth * 0.5).toFixed(2),
-              "--b": `${((1 - win.depth) * 2).toFixed(2)}px`,
+              // link windows are never blurred, far decorative ones are
+              "--b": isNav ? "0px" : `${((1 - win.depth) * 2).toFixed(2)}px`,
               "--z": Math.round(win.depth * 10),
               "--d": winDelay,
               "--fd": `${(-i * 1.3).toFixed(1)}s`,
