@@ -112,6 +112,21 @@ export default function TerminalStack() {
     };
   }, [ready]);
 
+  // Keys 1–4 select a window like tmux: they focus its first link (which brings the window
+  // forward) and Enter opens it. Selecting never navigates, so a stray key press is harmless.
+  useEffect(() => {
+    const stage = stageRef.current;
+    if (!stage) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.repeat || e.metaKey || e.ctrlKey || e.altKey || !/^[1-4]$/.test(e.key)) return;
+      const target = e.target as HTMLElement;
+      if (target.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName)) return;
+      stage.querySelector<HTMLElement>(`[data-shortcut="${e.key}"] a`)?.focus();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [ready]);
+
   // Copenhagen time for the status bar
   useEffect(() => {
     const format = new Intl.DateTimeFormat("en-GB", {
@@ -245,6 +260,7 @@ export default function TerminalStack() {
                 key={win.title}
                 className={`${styles.win} ${isNav ? styles.nav : ""}`}
                 aria-hidden={isNav ? undefined : true}
+                data-shortcut={win.shortcut}
                 style={style}
               >
                 <div className={styles.frame}>
@@ -253,7 +269,7 @@ export default function TerminalStack() {
                     <span aria-hidden="true" className={`${styles.light} ${styles.yellow}`} />
                     <span aria-hidden="true" className={`${styles.light} ${styles.green}`} />
                     <span className={styles.title}>{win.title}</span>
-                    {win.shortcut && <span className={styles.tag}>{win.shortcut}</span>}
+                    {win.shortcut && <kbd className={styles.tag}>{win.shortcut}</kbd>}
                   </div>
                   <div className={styles.body}>
                     {win.lines.map(([text, tone = "text"], j) => (
@@ -296,6 +312,9 @@ export default function TerminalStack() {
           </span>
         </div>
         <span className={styles.statusGroup}>
+          <span className={styles.keyHint}>
+            press <span className={styles.active}>1–4</span> · <span className={styles.active}>↵</span> open
+          </span>
           <span>⎇ main</span>
           <span>{locale.toUpperCase()}</span>
           {clock && <span>CPH {clock}</span>}

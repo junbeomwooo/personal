@@ -183,13 +183,28 @@
   color: var(--bar-text);
 }
 
+/* Shortcut key, drawn as a key cap (thicker bottom edge) so it reads as "press me" */
 .tag {
   margin-left: auto;
+  min-width: 20px;
   padding: 1px 6px;
   border: 1px solid var(--win-border);
+  border-bottom-width: 2px;
   border-radius: 4px;
+  font-family: inherit;
   font-size: 11px;
+  line-height: 14px;
+  text-align: center;
   color: var(--bar-text);
+  transition:
+    color 0.2s,
+    border-color 0.2s;
+}
+
+.nav:hover .tag,
+.nav:focus-within .tag {
+  color: var(--accent);
+  border-color: var(--accent);
 }
 
 .body {
@@ -321,6 +336,13 @@
 
 .active {
   color: var(--status-ink);
+}
+
+/* Shortcut hint: only where a keyboard is likely and the bar has room for it */
+@media (hover: none), (max-width: 1023px) {
+  .keyHint {
+    display: none;
+  }
 }
 
 /* too narrow for the tmux bar on phones (portrait or landscape) */
