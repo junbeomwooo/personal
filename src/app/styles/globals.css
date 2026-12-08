@@ -9,11 +9,13 @@
   font-style: normal;
 }
 
-@font-face {
-  font-family: "Monaco";
-  src: url("../fonts/Monaco.ttf");
-  font-weight: 100;
-  font-style: normal;
+/* Monospace font (font-mono): hero terminals, intro and the code-style headings.
+   Monaco is an Apple font we may not redistribute, so it is not shipped: Macs use
+   their installed copy, other devices get JetBrains Mono (SIL OFL 1.1, loaded in
+   [locale]/layout.tsx). Symbols these fonts lack (such as ▲ ✓) fall through:
+   Apple devices draw them with ui-monospace / Menlo, others with their own fonts. */
+:root {
+  --font-mono: Monaco, var(--font-jetbrains-mono), ui-monospace, Menlo, monospace;
 }
 
 /* Header logo font. Pretendard (SIL OFL 1.1, see fonts/Pretendard-LICENSE.txt),

@@ -10,7 +10,7 @@ const config: Config = {
   theme: {
     extend: {
       fontFamily: {
-        monaco: ["Monaco", "sans-serif"],
+        mono: ["var(--font-mono)"],
         logo: ["Pretendard", "sans-serif"],
       },
       colors: {
