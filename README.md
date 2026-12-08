@@ -83,9 +83,6 @@ Moreover, in the portfolio section, you can find various projects I created as p
 │   │   │   ├── CursorContext.tsx
 │   │   │   └── theme-provider.tsx
 │   │   ├── fonts
-│   │   │   ├── Cascadia.ttf
-│   │   │   ├── GeistMonoVF.woff
-│   │   │   ├── GeistVF.woff
 │   │   │   ├── Pretendard-LICENSE.txt
 │   │   │   └── Pretendard-Regular.subset.91.woff2
 │   │   └── styles
