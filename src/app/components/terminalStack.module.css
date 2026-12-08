@@ -85,7 +85,7 @@
   width: 820px;
   height: 760px;
   transform-origin: top left;
-  font-family: Monaco, ui-monospace, Menlo, monospace;
+  font-family: var(--font-mono);
 }
 
 /* --mx / --my: pointer position (-1..1), set on .stage from JS.
@@ -306,7 +306,7 @@
   justify-content: space-between;
   background: var(--status-bg);
   border-top: 1px solid var(--win-border);
-  font-family: Monaco, ui-monospace, Menlo, monospace;
+  font-family: var(--font-mono);
   font-size: 12px;
   color: var(--bar-text);
   z-index: 5;

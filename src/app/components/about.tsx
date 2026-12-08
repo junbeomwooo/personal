@@ -188,11 +188,11 @@ export default function About() {
                 <div className="w-full">
                   {/* funtion About() */}
                   <div className="flex items-end">
-                    <h2 className="text-[20px] sm:text-[28px] md:text-[30px] xl:text-[40px] mr-4 text-[#8c1490] font-monaco font-medium ">
+                    <h2 className="text-[20px] sm:text-[28px] md:text-[30px] xl:text-[40px] mr-4 text-[#8c1490] font-mono font-normal ">
                       function
                     </h2>
                     {firstSlideAnimation && (
-                      <h1 className="text-[20px] sm:text-[28px] md:text-[30px] xl:text-[40px] text-orange-500 dark:text-[#88ff69] font-monaco font-medium mt-10">
+                      <h1 className="text-[20px] sm:text-[28px] md:text-[30px] xl:text-[40px] text-orange-500 dark:text-[#88ff69] font-mono font-normal mt-10">
                         <ShuffleText content={h("whoAmI")} />( ) {"{"}
                       </h1>
                     )}
@@ -234,7 +234,7 @@ export default function About() {
                     )}
                   </motion.div>
                   <motion.h1
-                    className="text-[20px] sm:text-[28px] md:text-[30px] text-orange-500 dark:text-[#88ff69] font-monaco font-bold xl:text-[40px]"
+                    className="text-[20px] sm:text-[28px] md:text-[30px] text-orange-500 dark:text-[#88ff69] font-mono font-bold xl:text-[40px]"
                     initial={{ opacity: 0, y: "-35%" }}
                     animate={{ opacity: 1, y: "0%" }}
                     transition={{ duration: 0.5, ease: "linear" }}
@@ -267,11 +267,11 @@ export default function About() {
                 <div className="w-full xl:w-3/5">
                   {/* funtion Skills() */}
                   <div className="flex items-end">
-                    <h2 className="text-[20px] sm:text-[28px] md:text-[30px] xl:text-[40px] mr-4 text-[#8c1490] font-monaco font-medium ">
+                    <h2 className="text-[20px] sm:text-[28px] md:text-[30px] xl:text-[40px] mr-4 text-[#8c1490] font-mono font-normal ">
                       function
                     </h2>
                     {secondSlideAnimation && (
-                      <h1 className="text-[20px] sm:text-[28px] md:text-[30px] xl:text-[40px] text-orange-500 dark:text-[#88ff69] font-monaco font-medium mt-10">
+                      <h1 className="text-[20px] sm:text-[28px] md:text-[30px] xl:text-[40px] text-orange-500 dark:text-[#88ff69] font-mono font-normal mt-10">
                         <ShuffleText content={h("skills")} />( ) {"{"}
                       </h1>
                     )}
@@ -319,7 +319,7 @@ export default function About() {
                   </div>
 
                   <motion.h1
-                    className="text-[20px] sm:text-[28px] md:text-[30px] text-orange-500 dark:text-[#88ff69] font-monaco font-bold xl:text-[40px] mt-6"
+                    className="text-[20px] sm:text-[28px] md:text-[30px] text-orange-500 dark:text-[#88ff69] font-mono font-bold xl:text-[40px] mt-6"
                     initial={{ opacity: 0, y: "-35%" }}
                     animate={{
                       opacity: secondSlideAnimation ? 1 : 0,
@@ -341,11 +341,11 @@ export default function About() {
                 <div>
                   {/* title */}
                   <div className="flex items-end">
-                    <h2 className="text-[20px] sm:text-[28px] md:text-[30px] xl:text-[40px] mr-4 text-[#8c1490] font-monaco font-medium ">
+                    <h2 className="text-[20px] sm:text-[28px] md:text-[30px] xl:text-[40px] mr-4 text-[#8c1490] font-mono font-normal ">
                       function
                     </h2>
                     {thirdSlideAnimation && (
-                      <h1 className="text-[20px] sm:text-[28px] md:text-[30px] xl:text-[40px] text-orange-500 dark:text-[#88ff69] font-monaco font-medium mt-10">
+                      <h1 className="text-[20px] sm:text-[28px] md:text-[30px] xl:text-[40px] text-orange-500 dark:text-[#88ff69] font-mono font-normal mt-10">
                         <ShuffleText content={h("experience")} />( ) {"{"}
                       </h1>
                     )}
@@ -514,7 +514,7 @@ export default function About() {
                   </motion.div>
 
                   <motion.h1
-                    className="text-[20px] sm:text-[28px] md:text-[30px] text-orange-500 dark:text-[#88ff69] font-monaco font-bold xl:text-[40px]"
+                    className="text-[20px] sm:text-[28px] md:text-[30px] text-orange-500 dark:text-[#88ff69] font-mono font-bold xl:text-[40px]"
                     initial={{ opacity: 0, y: "-35%" }}
                     animate={{
                       opacity: thirdSlideAnimation ? 1 : 0,
@@ -536,11 +536,11 @@ export default function About() {
                 <div>
                   {/* title */}
                   <div className="flex items-end">
-                    <h2 className="text-[20px] sm:text-[28px] md:text-[30px] xl:text-[40px] mr-4 text-[#8c1490] font-monaco font-medium ">
+                    <h2 className="text-[20px] sm:text-[28px] md:text-[30px] xl:text-[40px] mr-4 text-[#8c1490] font-mono font-normal ">
                       function
                     </h2>
                     {forthSlideAnimation && (
-                      <h1 className="text-[20px] sm:text-[28px] md:text-[30px] xl:text-[40px] text-orange-500 dark:text-[#88ff69] font-monaco font-medium mt-10">
+                      <h1 className="text-[20px] sm:text-[28px] md:text-[30px] xl:text-[40px] text-orange-500 dark:text-[#88ff69] font-mono font-normal mt-10">
                         <ShuffleText content={h("education")} />( ) {"{"}
                       </h1>
                     )}
@@ -637,7 +637,7 @@ export default function About() {
                   </motion.div>
 
                   <motion.h1
-                    className="text-[20px] sm:text-[28px] md:text-[30px] text-orange-500 dark:text-[#88ff69] font-monaco font-bold xl:text-[40px]"
+                    className="text-[20px] sm:text-[28px] md:text-[30px] text-orange-500 dark:text-[#88ff69] font-mono font-bold xl:text-[40px]"
                     initial={{ opacity: 0, y: "-35%" }}
                     animate={{
                       opacity: forthSlideAnimation ? 1 : 0,

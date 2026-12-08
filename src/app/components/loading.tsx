@@ -32,7 +32,7 @@ export default function Loading({ setLoading }: LoadingProps) {
   const [showExcute3, setShowExcute3] = useState(false);
 
   return (
-    <div className="w-full h-full pt-10 px-20 font-monaco text-lg max-xl:text-sm max-xl:px-10 text-[#2a1d0e] dark:text-[#d7e3da] z-50 absolute bg-[var(--page-bg)] dark:bg-black max-w-[1921px]">
+    <div className="w-full h-full pt-10 px-20 font-mono text-lg max-xl:text-sm max-xl:px-10 text-[#2a1d0e] dark:text-[#d7e3da] z-50 absolute bg-[var(--page-bg)] dark:bg-black max-w-[1921px]">
       {/* 로딩바의 첫번째 화면 */}
       {!secondScreen && (
         <div className="flex flex-col flex-wrap">

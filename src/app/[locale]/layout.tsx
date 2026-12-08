@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { JetBrains_Mono } from "next/font/google";
 import "../styles/globals.css";
 import { ThemeProvider } from "../context/theme-provider";
 import { getMessages } from "next-intl/server";
@@ -8,6 +9,17 @@ import { NextIntlClientProvider } from "next-intl";
 import ClientLayout from "./clientLayout";
 import CustomCursor from "../components/customCursor";
 import { CursorProvider } from "../context/CursorContext";
+
+// Monospace font for devices without Monaco; the full stack is --font-mono in globals.css
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-jetbrains-mono",
+  // Off: Macs use their installed Monaco, so they should not download this file
+  preload: false,
+  // Off: its Arial-based fallback face would draw symbols such as ▲ before Menlo could
+  adjustFontFallback: false,
+});
 
 export const metadata: Metadata = {
   title: "Junbeom Woo - Full Stack Developer",
@@ -40,7 +52,7 @@ export default async function RootLayout({
   const messages = await getMessages();
 
   return (
-    <html lang={locale}>
+    <html lang={locale} className={jetbrainsMono.variable}>
       <body>
         <ThemeProvider
           attribute="class"
