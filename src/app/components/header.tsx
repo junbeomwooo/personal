@@ -1,10 +1,11 @@
 "use client";
 
 import { useLocale } from "next-intl";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useTheme } from "next-themes";
 import { motion, AnimatePresence } from "framer-motion";
 import { useRouter } from "next/navigation";
+import Link from "next/link";
 
 import { LuSunMedium } from "react-icons/lu";
 import { BiCategory } from "react-icons/bi";
@@ -19,6 +20,9 @@ import { FaCode } from "react-icons/fa6";
 import { PiReadCvLogo } from "react-icons/pi";
 import { IoMdContact } from "react-icons/io";
 
+// Menu tiles keep their framer-motion animations but render as real links
+const MotionLink = motion.create(Link);
+
 export default function Header() {
   const router = useRouter();
 
@@ -31,6 +35,19 @@ export default function Header() {
 
   // 메뉴가 열렸을때와 닫혔을떄를 판별하기 위한 상태값
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
+
+  // Escape closes the menu and puts focus back on the menu button
+  useEffect(() => {
+    if (!isMenuOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      setIsMenuOpen(false);
+      menuButtonRef.current?.focus();
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [isMenuOpen]);
 
   // 첫번째 애니메이션이 실행된 뒤의 두번째 애니메이션을 실행하기 위한 상태값
   const [secondAnimation, setSecondAnimation] = useState(false);
@@ -191,6 +208,7 @@ export default function Header() {
               onAnimationComplete={() => setSecondAnimation(true)}
             >
               <button
+                ref={menuButtonRef}
                 onClick={() => setIsMenuOpen(!isMenuOpen)}
                 className="block pt-4 pb-4 pl-1 sm:pl-4 hoverable"
                 aria-label={isMenuOpen ? "Close menu" : "Open menu"}
@@ -246,8 +264,11 @@ export default function Header() {
             <div className="absolute pt-24 left-1/2 top-1/2 transform -translate-x-1/2 -translate-y-1/2 z-20">
               <div className="flex items-center justify-center w-full gap-10 max-sm:gap-4">
                 {/* home */}
-                <motion.div
-                  className={`w-[190px] h-[190px] border-4 border-solid border-[#ffffff] z-30 relative text-center hoverable max-sm:w-[100px] max-sm:h-[100px] max-sm:border-4 ${
+                <MotionLink
+                  href="/"
+                  aria-label={h("home")}
+                  aria-current={pathname === "/en" || pathname === "/da" ? "page" : undefined}
+                  className={`block focus-visible:outline focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-[#F97316] dark:focus-visible:outline-[#00ce59] w-[190px] h-[190px] border-4 border-solid border-[#ffffff] z-30 relative text-center hoverable max-sm:w-[100px] max-sm:h-[100px] max-sm:border-4 ${
                     pathname === "/en" || pathname === "/da"
                       ? "bg-[#F97316] dark:bg-[#00ce59] border-none"
                       : ""
@@ -263,10 +284,7 @@ export default function Header() {
                       currentTheme === "light" ? "#F97316" : "#00ce59",
                     transition: { duration: 0.2, ease: "linear" },
                   }}
-                  onClick={() => {
-                    router.push("/");
-                    setIsMenuOpen(false);
-                  }}
+                  onClick={() => setIsMenuOpen(false)}
                 >
                   <div className="mt-[53px] hoverable max-sm:mt-[0px]">
                     {pathname === "/en" || pathname === "/da" ? (
@@ -274,19 +292,22 @@ export default function Header() {
                     ) : (
                       <>
                         {" "}
-                        <h3 className="text-[55px] font-bold hoverable max-sm:text-[30px] max-sm:mt-[25px]">
+                        <span className="block text-[55px] font-bold hoverable max-sm:text-[30px] max-sm:mt-[25px]">
                           Ho
-                        </h3>
-                        <h5 className="text-[22px] hoverable max-sm:text-[15px]">
+                        </span>
+                        <span className="block text-[22px] hoverable max-sm:text-[15px]">
                           {h("home")}
-                        </h5>
+                        </span>
                       </>
                     )}
                   </div>
-                </motion.div>
+                </MotionLink>
                 {/* about */}
-                <motion.div
-                  className={`w-[190px] h-[190px] border-4 border-solid border-[#ffffff] z-30 relative text-center hoverable max-sm:w-[100px] max-sm:h-[100px] max-sm:border-4 ${
+                <MotionLink
+                  href={`/${locale}/about`}
+                  aria-label={h("about")}
+                  aria-current={pathname === "/en/about" || pathname === "/da/about" ? "page" : undefined}
+                  className={`block focus-visible:outline focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-[#F97316] dark:focus-visible:outline-[#00ce59] w-[190px] h-[190px] border-4 border-solid border-[#ffffff] z-30 relative text-center hoverable max-sm:w-[100px] max-sm:h-[100px] max-sm:border-4 ${
                     pathname === "/en/about" || pathname === "/da/about"
                       ? "bg-[#F97316] dark:bg-[#00ce59] border-none"
                       : ""
@@ -302,10 +323,7 @@ export default function Header() {
                       currentTheme === "light" ? "#F97316" : "#00ce59",
                     transition: { duration: 0.2, ease: "linear" },
                   }}
-                  onClick={() => {
-                    router.push(`/${locale}/about`);
-                    setIsMenuOpen(false);
-                  }}
+                  onClick={() => setIsMenuOpen(false)}
                 >
                   <div className="mt-[53px] hoverable max-sm:mt-[0px]">
                     {pathname === "/en/about" || pathname === "/da/about" ? (
@@ -313,19 +331,22 @@ export default function Header() {
                     ) : (
                       <>
                         {" "}
-                        <h3 className="text-[55px] font-bold hoverable max-sm:text-[30px] max-sm:mt-[25px]">
+                        <span className="block text-[55px] font-bold hoverable max-sm:text-[30px] max-sm:mt-[25px]">
                           Ab
-                        </h3>
-                        <h5 className="text-[22px] hoverable max-sm:text-[15px]">
+                        </span>
+                        <span className="block text-[22px] hoverable max-sm:text-[15px]">
                           {h("about")}
-                        </h5>
+                        </span>
                       </>
                     )}
                   </div>
-                </motion.div>
+                </MotionLink>
                 {/* project */}
-                <motion.div
-                  className={`w-[190px] h-[190px] border-4 border-solid border-[#ffffff] z-30 relative text-center hoverable max-sm:w-[100px] max-sm:h-[100px] max-sm:border-4 ${
+                <MotionLink
+                  href={`/${locale}/project`}
+                  aria-label={h("project")}
+                  aria-current={pathname === "/en/project" || pathname === "/da/project" ? "page" : undefined}
+                  className={`block focus-visible:outline focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-[#F97316] dark:focus-visible:outline-[#00ce59] w-[190px] h-[190px] border-4 border-solid border-[#ffffff] z-30 relative text-center hoverable max-sm:w-[100px] max-sm:h-[100px] max-sm:border-4 ${
                     pathname === "/en/project" || pathname === "/da/project"
                       ? "bg-[#F97316] dark:bg-[#00ce59] border-none"
                       : ""
@@ -341,10 +362,7 @@ export default function Header() {
                       currentTheme === "light" ? "#F97316" : "#00ce59",
                     transition: { duration: 0.2, ease: "linear" },
                   }}
-                  onClick={() => {
-                    router.push(`/${locale}/project`);
-                    setIsMenuOpen(false);
-                  }}
+                  onClick={() => setIsMenuOpen(false)}
                 >
                   <div className="mt-[53px] hoverable max-sm:mt-[0px]">
                     {pathname === "/en/project" ||
@@ -353,21 +371,25 @@ export default function Header() {
                     ) : (
                       <>
                         {" "}
-                        <h3 className="text-[55px] font-bold hoverable max-sm:text-[30px] max-sm:mt-[25px]">
+                        <span className="block text-[55px] font-bold hoverable max-sm:text-[30px] max-sm:mt-[25px]">
                           Pr
-                        </h3>
-                        <h5 className="text-[22px] hoverable max-sm:text-[15px]">
+                        </span>
+                        <span className="block text-[22px] hoverable max-sm:text-[15px]">
                           {h("project")}
-                        </h5>
+                        </span>
                       </>
                     )}
                   </div>
-                </motion.div>
+                </MotionLink>
               </div>
               <div className="flex items-center justify-center w-full mt-10 gap-10 max-sm:gap-4">
                 {/* resume */}
-                <motion.div
-                  className={`w-[190px] h-[190px] border-4 border-solid border-[#ffffff] z-30 relative text-center hoverable max-sm:w-[100px] max-sm:h-[100px] max-sm:border-4 ${
+                <motion.a
+                  href="/CV.pdf"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={h("resume")}
+                  className={`block focus-visible:outline focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-[#F97316] dark:focus-visible:outline-[#00ce59] w-[190px] h-[190px] border-4 border-solid border-[#ffffff] z-30 relative text-center hoverable max-sm:w-[100px] max-sm:h-[100px] max-sm:border-4 ${
                     pathname === "/en/resume" || pathname === "/da/resume"
                       ? "bg-[#F97316] dark:bg-[#00ce59] border-none"
                       : ""
@@ -383,10 +405,7 @@ export default function Header() {
                       currentTheme === "light" ? "#F97316" : "#00ce59",
                     transition: { duration: 0.2, ease: "linear" },
                   }}
-                  onClick={() => {
-                    window.open("/CV.pdf", "_blank");
-                    setIsMenuOpen(false);
-                  }}
+                  onClick={() => setIsMenuOpen(false)}
                 >
                   <div className="mt-[53px] hoverable max-sm:mt-[0px]">
                     {pathname === "/en/resume" || pathname === "/da/resume" ? (
@@ -394,19 +413,22 @@ export default function Header() {
                     ) : (
                       <>
                         {" "}
-                        <h3 className="text-[55px] font-bold hoverable max-sm:text-[30px] max-sm:mt-[25px]">
+                        <span className="block text-[55px] font-bold hoverable max-sm:text-[30px] max-sm:mt-[25px]">
                           Re
-                        </h3>
-                        <h5 className="text-[22px] hoverable max-sm:text-[15px]">
+                        </span>
+                        <span className="block text-[22px] hoverable max-sm:text-[15px]">
                           {h("resume")}
-                        </h5>
+                        </span>
                       </>
                     )}
                   </div>
-                </motion.div>
+                </motion.a>
                 {/* contact */}
-                <motion.div
-                  className={`w-[190px] h-[190px] border-4 border-solid border-[#ffffff] z-30 relative text-center hoverable max-sm:w-[100px] max-sm:h-[100px] max-sm:border-4 ${
+                <MotionLink
+                  href={`/${locale}/contact`}
+                  aria-label={h("contact")}
+                  aria-current={pathname === "/en/contact" || pathname === "/da/contact" ? "page" : undefined}
+                  className={`block focus-visible:outline focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-[#F97316] dark:focus-visible:outline-[#00ce59] w-[190px] h-[190px] border-4 border-solid border-[#ffffff] z-30 relative text-center hoverable max-sm:w-[100px] max-sm:h-[100px] max-sm:border-4 ${
                     pathname === "/en/contact" || pathname === "/da/contact"
                       ? "bg-[#F97316] dark:bg-[#00ce59] border-none"
                       : ""
@@ -422,10 +444,7 @@ export default function Header() {
                       currentTheme === "light" ? "#F97316" : "#00ce59",
                     transition: { duration: 0.2, ease: "linear" },
                   }}
-                  onClick={() => {
-                    router.push(`/${locale}/contact`);
-                    setIsMenuOpen(false);
-                  }}
+                  onClick={() => setIsMenuOpen(false)}
                 >
                   <div className="mt-[53px] hoverable max-sm:mt-[0px]">
                     {pathname === "/en/contact" ||
@@ -434,16 +453,16 @@ export default function Header() {
                     ) : (
                       <>
                         {" "}
-                        <h3 className="text-[55px] font-bold hoverable max-sm:text-[30px] max-sm:mt-[25px]">
+                        <span className="block text-[55px] font-bold hoverable max-sm:text-[30px] max-sm:mt-[25px]">
                           Co
-                        </h3>
-                        <h5 className="text-[22px] hoverable max-sm:text-[15px]">
+                        </span>
+                        <span className="block text-[22px] hoverable max-sm:text-[15px]">
                           {h("contact")}
-                        </h5>
+                        </span>
                       </>
                     )}
                   </div>
-                </motion.div>
+                </MotionLink>
               </div>
             </div>
           </div>

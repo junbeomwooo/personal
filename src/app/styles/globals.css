@@ -303,6 +303,21 @@ a {
   color: white !important;
 }
 
+/* Keyboard focus on slider arrows and pagination dots (Swiper A11y module),
+   same accent outline as the header menu tiles */
+.swiper-button-next:focus-visible,
+.swiper-button-prev:focus-visible,
+.swiper-pagination-bullet:focus-visible {
+  outline: 3px solid #f97316;
+  outline-offset: 3px;
+}
+
+.dark .swiper-button-next:focus-visible,
+.dark .swiper-button-prev:focus-visible,
+.dark .swiper-pagination-bullet:focus-visible {
+  outline-color: #00ce59;
+}
+
 @media (max-width: 600px) {
   .swiper-button-next {
     scale: 55% !important;

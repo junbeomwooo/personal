@@ -190,50 +190,52 @@ export default function Contact() {
             <hr className="border-1 border-solid border-gray-400 w-full ml-4" />
           </motion.div>
           <div className="flex gap-10 justify-center mt-6 lg:mt-10 text-white">
-            <motion.div
-              className="flex items-center p-1 lg:p-2 bg-orange-500 dark:bg-[#21C55D] rounded-full hoverable"
-              onClick={() => {
-                window.open("https://github.com/junbeomwooo");
-              }}
+            <motion.a
+              className="flex items-center p-1 lg:p-2 bg-orange-500 dark:bg-[#21C55D] rounded-full hoverable focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-[3px] focus-visible:outline-orange-500 dark:focus-visible:outline-[#21C55D]"
+              href="https://github.com/junbeomwooo"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="GitHub"
               initial={{ scale: 0 }}
               animate={{ scale: 1 }}
               transition={{ duration: 0.6, ease: "easeInOut" }}
             >
               <FaGithub className="w-6 h-6 lg:w-8 lg:h-8 scale-90" />
-            </motion.div>
-            <motion.div
-              className="flex items-center p-1 lg:p-2 bg-orange-500 dark:bg-[#21C55D] rounded-full hoverable"
-              onClick={() => {
-                window.open("https://www.linkedin.com/in/woojunbeom/");
-              }}
+            </motion.a>
+            <motion.a
+              className="flex items-center p-1 lg:p-2 bg-orange-500 dark:bg-[#21C55D] rounded-full hoverable focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-[3px] focus-visible:outline-orange-500 dark:focus-visible:outline-[#21C55D]"
+              href="https://www.linkedin.com/in/woojunbeom/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="LinkedIn"
               initial={{ scale: 0 }}
               animate={{ scale: 1 }}
               transition={{ duration: 0.6, ease: "easeInOut" }}
             >
               <FaLinkedin className="w-6 h-6 lg:w-8 lg:h-8 scale-[80%]" />
-            </motion.div>
-            <motion.div
-              className="flex items-center p-1 lg:p-2 bg-orange-500 dark:bg-[#21C55D] rounded-full hoverable"
-              onClick={() => {
-                window.open("https://www.instagram.com/wwjjjbbb/");
-              }}
+            </motion.a>
+            <motion.a
+              className="flex items-center p-1 lg:p-2 bg-orange-500 dark:bg-[#21C55D] rounded-full hoverable focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-[3px] focus-visible:outline-orange-500 dark:focus-visible:outline-[#21C55D]"
+              href="https://www.instagram.com/wwjjjbbb/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Instagram"
               initial={{ scale: 0 }}
               animate={{ scale: 1 }}
               transition={{ duration: 0.6, ease: "easeInOut" }}
             >
               <AiFillInstagram className="w-6 h-6 lg:w-8 lg:h-8 scale-90" />
-            </motion.div>
-            <motion.div
-              className="flex items-center p-1 lg:p-2 bg-orange-500  dark:bg-[#21C55D] rounded-full hoverable"
-              onClick={() => {
-                window.location.href = "mailto:junbeom2.woo@gmail.com";
-              }}
+            </motion.a>
+            <motion.a
+              className="flex items-center p-1 lg:p-2 bg-orange-500  dark:bg-[#21C55D] rounded-full hoverable focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-[3px] focus-visible:outline-orange-500 dark:focus-visible:outline-[#21C55D]"
+              href="mailto:junbeom2.woo@gmail.com"
+              aria-label="Email"
               initial={{ scale: 0 }}
               animate={{ scale: 1 }}
               transition={{ duration: 0.6, ease: "easeInOut" }}
             >
               <IoIosMail className="w-6 h-6 lg:w-8 lg:h-8 scale-90" />
-            </motion.div>
+            </motion.a>
           </div>
         </div>
       </div>

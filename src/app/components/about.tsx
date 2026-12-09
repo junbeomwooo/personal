@@ -12,10 +12,11 @@ import { useTranslations } from "next-intl";
 // Import Swiper styles
 import "swiper/css";
 import "swiper/css/pagination";
+import "swiper/css/a11y";
 import "../styles/globals.css";
 
 // import required modules
-import { Mousewheel, Pagination } from "swiper/modules";
+import { A11y, Keyboard, Mousewheel, Pagination } from "swiper/modules";
 import ShuffleText from "react-shuffle-text";
 
 // Icons
@@ -88,7 +89,8 @@ export default function About() {
     { name: "FIGMA", icon: FaFigma },
   ];
 
-  const HoverSkillButton = ({
+  // Decorative skill icon: its name shows in the custom cursor on hover
+  const HoverSkillIcon = ({
     dataName,
     icon: Icon,
   }: {
@@ -96,9 +98,11 @@ export default function About() {
     icon: IconType;
   }) => {
     return (
-      <motion.button
+      <motion.span
         className="bg-orange-500 w-[40px] h-[40px] rounded-full flex items-center justify-center dark:bg-[#88ff69] hoverable2"
         data-name={dataName}
+        role="img"
+        aria-label={dataName}
         initial={{ opacity: 0, y: "-35%" }}
         animate={{
           opacity: secondSlideAnimation ? 1 : 0,
@@ -107,7 +111,7 @@ export default function About() {
         transition={{ duration: 1.6, ease: "easeInOut" }}
       >
         <Icon className="w-[25px] h-[25px] text-white dark:text-black" />
-      </motion.button>
+      </motion.span>
     );
   };
 
@@ -160,13 +164,16 @@ export default function About() {
             thresholdDelta: 5, // 스크롤 양이 50 이상일 때만 넘어감
             thresholdTime: 500, // 최소 500ms 간격으로만 반응
           }}
+          // No custom renderBullet: Swiper's default renders the same <span>,
+          // and only then does the A11y module label the dots ("Go to slide 1")
           pagination={{
             clickable: true,
-            renderBullet: (index, className) =>
-              `<span class="${className}"></span>`,
           }}
           loop={false}
-          modules={[Mousewheel, Pagination]}
+          // Keyboard: arrow keys / Page Up / Page Down change slides.
+          // A11y: the pagination dots become labelled, focusable buttons.
+          keyboard={{ enabled: true }}
+          modules={[A11y, Keyboard, Mousewheel, Pagination]}
           className="w-full h-screen"
           onSlideChange={handleSlideChange}
         >
@@ -309,7 +316,7 @@ export default function About() {
                   <div className="mt-4 gap-4 flex-wrap hidden sm:flex  opacity-60">
                     {hoverSkills.map((v, i) => {
                       return (
-                        <HoverSkillButton
+                        <HoverSkillIcon
                           key={i}
                           dataName={v.name}
                           icon={v.icon}
