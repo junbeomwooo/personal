@@ -15,9 +15,10 @@ import { FaRegMoon } from "react-icons/fa";
 
 import "swiper/css";
 import "swiper/css/navigation";
+import "swiper/css/a11y";
 
 // import required modules
-import { Navigation } from "swiper/modules";
+import { A11y, Keyboard, Navigation } from "swiper/modules";
 import ShuffleText from "react-shuffle-text";
 
 export default function Project() {
@@ -48,7 +49,11 @@ export default function Project() {
 
           <Swiper
             navigation={true}
-            modules={[Navigation]}
+            // Keyboard: arrow keys change projects.
+            // A11y: the arrows become labelled, focusable buttons, and focusing
+            // a button in a hidden slide brings that slide into view.
+            keyboard={{ enabled: true }}
+            modules={[A11y, Keyboard, Navigation]}
             onInit={(swiper) => {
               swiper.navigation.nextEl.classList.add("hoverable");
               swiper.navigation.prevEl.classList.add("hoverable");
@@ -108,6 +113,7 @@ export default function Project() {
                       {/* dark/ light mode button */}
                       <Switch
                         checked={mode === "dark"}
+                        aria-label="Dark mode screenshots"
                         onChange={() => {
                           setMode(mode === "light" ? "dark" : "light");
                         }}
@@ -273,6 +279,7 @@ export default function Project() {
                       {/* dark/ light mode button */}
                       <Switch
                         checked={mode === "dark"}
+                        aria-label="Dark mode screenshots"
                         onChange={() => {
                           setMode(mode === "light" ? "dark" : "light");
                         }}
