@@ -251,9 +251,11 @@ export default function Header() {
         </div>
       </div>
 
+      {/* Menu overlay fills the whole viewport (no max-width), so the dim layer
+          also covers wide screens; the tiles stay centred */}
       <AnimatePresence>
         {isMenuOpen && (
-          <div className="text-white dark:text-white fixed z-20 w-full h-full max-w-[1921px]">
+          <div className="text-white dark:text-white fixed inset-0 z-20">
             <motion.div
               className="w-full h-full bg-black opacity-60 absolute z-20"
               initial={{ y: "-100%" }}
