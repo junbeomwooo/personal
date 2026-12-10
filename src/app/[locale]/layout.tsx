@@ -6,9 +6,11 @@ import { getMessages } from "next-intl/server";
 import { routing } from "@/i18n/routing";
 import { notFound } from "next/navigation";
 import { NextIntlClientProvider } from "next-intl";
+import { cookies } from "next/headers";
 import ClientLayout from "./clientLayout";
 import CustomCursor from "../components/customCursor";
 import { CursorProvider } from "../context/CursorContext";
+import { INTRO_COOKIE } from "../lib/site";
 
 // Monospace font for devices without Monaco; the full stack is --font-mono in globals.css
 const jetbrainsMono = JetBrains_Mono({
@@ -51,6 +53,9 @@ export default async function RootLayout({
   // side is the easiest way to get started
   const messages = await getMessages();
 
+  // The intro plays once per browser session: ClientLayout sets this cookie when it starts
+  const showIntro = !cookies().has(INTRO_COOKIE);
+
   return (
     <html lang={locale} className={jetbrainsMono.variable}>
       <body>
@@ -63,7 +68,7 @@ export default async function RootLayout({
           <NextIntlClientProvider messages={messages}>
             <CursorProvider>
               <CustomCursor />
-              <ClientLayout>{children}</ClientLayout>
+              <ClientLayout showIntro={showIntro}>{children}</ClientLayout>
             </CursorProvider>
           </NextIntlClientProvider>
         </ThemeProvider>
