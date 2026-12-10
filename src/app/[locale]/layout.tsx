@@ -6,9 +6,11 @@ import { getMessages } from "next-intl/server";
 import { routing } from "@/i18n/routing";
 import { notFound } from "next/navigation";
 import { NextIntlClientProvider } from "next-intl";
+import { cookies } from "next/headers";
 import ClientLayout from "./clientLayout";
 import CustomCursor from "../components/customCursor";
 import { CursorProvider } from "../context/CursorContext";
+import { INTRO_COOKIE, SITE_URL } from "../lib/site";
 
 // Monospace font for devices without Monaco; the full stack is --font-mono in globals.css
 const jetbrainsMono = JetBrains_Mono({
@@ -21,12 +23,24 @@ const jetbrainsMono = JetBrains_Mono({
   adjustFontFallback: false,
 });
 
+// Shared by every page; each page adds its own title, description and preview card
+// (pageMetadata in lib/seo.ts). metadataBase turns their relative URLs into absolute ones.
 export const metadata: Metadata = {
-  title: "Junbeom Woo - Full Stack Developer",
-  description: "Junbeom Woo's personal website",
+  metadataBase: new URL(SITE_URL),
   icons: {
     icon: "/logo.png",
   },
+};
+
+// Tells search engines who the site is about (schema.org Person)
+const personJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: "Junbeom Woo",
+  jobTitle: "Full Stack Developer",
+  url: SITE_URL,
+  image: `${SITE_URL}/jun.png`,
+  sameAs: ["https://github.com/junbeomwooo", "https://www.linkedin.com/in/woojunbeom/"],
 };
 
 // maximum-scale / user-scalable=no 는 넣지 않음: 사용자의 확대(접근성)를 막기 때문
@@ -51,9 +65,16 @@ export default async function RootLayout({
   // side is the easiest way to get started
   const messages = await getMessages();
 
+  // The intro plays once per browser session: ClientLayout sets this cookie when it starts
+  const showIntro = !cookies().has(INTRO_COOKIE);
+
   return (
     <html lang={locale} className={jetbrainsMono.variable}>
       <body>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
+        />
         <ThemeProvider
           attribute="class"
           defaultTheme="dark"
@@ -63,7 +84,7 @@ export default async function RootLayout({
           <NextIntlClientProvider messages={messages}>
             <CursorProvider>
               <CustomCursor />
-              <ClientLayout>{children}</ClientLayout>
+              <ClientLayout showIntro={showIntro}>{children}</ClientLayout>
             </CursorProvider>
           </NextIntlClientProvider>
         </ThemeProvider>

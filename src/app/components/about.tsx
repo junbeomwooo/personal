@@ -17,7 +17,7 @@ import "../styles/globals.css";
 
 // import required modules
 import { A11y, Keyboard, Mousewheel, Pagination } from "swiper/modules";
-import ShuffleText from "react-shuffle-text";
+import ShuffleText from "./shuffleText";
 
 // Icons
 import { FaHtml5 } from "react-icons/fa";

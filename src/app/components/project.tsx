@@ -19,7 +19,7 @@ import "swiper/css/a11y";
 
 // import required modules
 import { A11y, Keyboard, Navigation } from "swiper/modules";
-import ShuffleText from "react-shuffle-text";
+import ShuffleText from "./shuffleText";
 
 export default function Project() {
   const [title, setTitle] = useState("WEATHER_APP");
