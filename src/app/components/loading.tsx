@@ -33,7 +33,7 @@ export default function Loading({ setLoading }: LoadingProps) {
 
   return (
     // fixed: the intro now sits on top of the already-rendered page, filling the viewport
-    <div className="intro-layer fixed inset-x-0 top-0 mx-auto w-full h-screen pt-10 px-20 font-mono text-lg max-xl:text-sm max-xl:px-10 text-[#2a1d0e] dark:text-[#d7e3da] z-50 max-w-[1921px]">
+    <div className="intro-layer fixed inset-0 mx-auto w-full pt-10 px-20 font-mono text-lg max-xl:text-sm max-xl:px-10 text-[#2a1d0e] dark:text-[#d7e3da] z-50 max-w-[1921px]">
       {/* 로딩바의 첫번째 화면 */}
       {!secondScreen && (
         <div className="flex flex-col flex-wrap">
