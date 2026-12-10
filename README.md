@@ -1,6 +1,6 @@
 # Junbeom Woo - Fullstack Developer
 
-![WEBSITE](./public/junbeomwoo.jpg)
+![WEBSITE](./public/og.png)
 
 • [Visit the website here](https://junbeomwoo.vercel.app/en)
 
@@ -37,7 +37,6 @@ Moreover, in the portfolio section, you can find various projects I created as p
 ├── package.json
 ├── postcss.config.mjs
 ├── public
-│   ├── junbeomwoo.jpg
 │   ├── logo.png
 │   ├── og.png
 │   ├── nmp.png
