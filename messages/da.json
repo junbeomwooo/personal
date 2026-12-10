@@ -25,5 +25,17 @@
   "Contact": {
     "subject": "Emne",
     "message": "Besked"
+  },
+
+  "Metadata": {
+    "homeTitle": "Junbeom Woo - Full Stack Udvikler",
+    "homeDescription": "Portfolio for Junbeom Woo, full stack-udvikler i København med baggrund i design.",
+    "aboutTitle": "Om mig - Junbeom Woo",
+    "aboutDescription": "Hvem Junbeom Woo er: kompetencer, erfaring og uddannelse.",
+    "projectTitle": "Projekter - Junbeom Woo",
+    "projectDescription": "Udvalgte web- og mobilprojekter af Junbeom Woo.",
+    "contactTitle": "Kontakt - Junbeom Woo",
+    "contactDescription": "Kontakt Junbeom Woo via e-mail, GitHub eller LinkedIn.",
+    "ogAlt": "Junbeom Woos portfolio: forside i terminalstil"
   }
 }

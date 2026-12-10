@@ -39,6 +39,7 @@ Moreover, in the portfolio section, you can find various projects I created as p
 ├── public
 │   ├── junbeomwoo.jpg
 │   ├── logo.png
+│   ├── og.png
 │   ├── nmp.png
 │   ├── CV.pdf
 │   │       .
@@ -85,6 +86,11 @@ Moreover, in the portfolio section, you can find various projects I created as p
 │   │   ├── fonts
 │   │   │   ├── Pretendard-LICENSE.txt
 │   │   │   └── Pretendard-Regular.subset.91.woff2
+│   │   ├── lib
+│   │   │   ├── seo.ts
+│   │   │   └── site.ts
+│   │   ├── robots.ts
+│   │   ├── sitemap.ts
 │   │   └── styles
 │   │       └── globals.css
 │   ├── i18n
