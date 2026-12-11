@@ -27,8 +27,14 @@ const jetbrainsMono = JetBrains_Mono({
 // (pageMetadata in lib/seo.ts). metadataBase turns their relative URLs into absolute ones.
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
+  // The logo on a dark square: logo.png alone is white on transparent and vanished
+  // on light tabs and in Google results. Sizes are multiples of 48px, as Google asks.
   icons: {
-    icon: "/logo.png",
+    icon: [
+      { url: "/icon-48.png", sizes: "48x48", type: "image/png" },
+      { url: "/icon-192.png", sizes: "192x192", type: "image/png" },
+    ],
+    apple: { url: "/apple-icon.png", sizes: "180x180", type: "image/png" },
   },
 };
 
