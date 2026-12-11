@@ -270,7 +270,7 @@ export default function Header() {
                   href="/"
                   aria-label={h("home")}
                   aria-current={pathname === "/en" || pathname === "/da" ? "page" : undefined}
-                  className={`block focus-visible:outline focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-[#F97316] dark:focus-visible:outline-[#00ce59] w-[190px] h-[190px] border-4 border-solid border-[#ffffff] z-30 relative text-center hoverable max-sm:w-[100px] max-sm:h-[100px] max-sm:border-4 ${
+                  className={`block hover:no-underline focus-visible:outline focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-[#F97316] dark:focus-visible:outline-[#00ce59] w-[190px] h-[190px] border-4 border-solid border-[#ffffff] z-30 relative text-center hoverable max-sm:w-[100px] max-sm:h-[100px] max-sm:border-4 ${
                     pathname === "/en" || pathname === "/da"
                       ? "bg-[#F97316] dark:bg-[#00ce59] border-none"
                       : ""
@@ -309,7 +309,7 @@ export default function Header() {
                   href={`/${locale}/about`}
                   aria-label={h("about")}
                   aria-current={pathname === "/en/about" || pathname === "/da/about" ? "page" : undefined}
-                  className={`block focus-visible:outline focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-[#F97316] dark:focus-visible:outline-[#00ce59] w-[190px] h-[190px] border-4 border-solid border-[#ffffff] z-30 relative text-center hoverable max-sm:w-[100px] max-sm:h-[100px] max-sm:border-4 ${
+                  className={`block hover:no-underline focus-visible:outline focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-[#F97316] dark:focus-visible:outline-[#00ce59] w-[190px] h-[190px] border-4 border-solid border-[#ffffff] z-30 relative text-center hoverable max-sm:w-[100px] max-sm:h-[100px] max-sm:border-4 ${
                     pathname === "/en/about" || pathname === "/da/about"
                       ? "bg-[#F97316] dark:bg-[#00ce59] border-none"
                       : ""
@@ -348,7 +348,7 @@ export default function Header() {
                   href={`/${locale}/project`}
                   aria-label={h("project")}
                   aria-current={pathname === "/en/project" || pathname === "/da/project" ? "page" : undefined}
-                  className={`block focus-visible:outline focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-[#F97316] dark:focus-visible:outline-[#00ce59] w-[190px] h-[190px] border-4 border-solid border-[#ffffff] z-30 relative text-center hoverable max-sm:w-[100px] max-sm:h-[100px] max-sm:border-4 ${
+                  className={`block hover:no-underline focus-visible:outline focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-[#F97316] dark:focus-visible:outline-[#00ce59] w-[190px] h-[190px] border-4 border-solid border-[#ffffff] z-30 relative text-center hoverable max-sm:w-[100px] max-sm:h-[100px] max-sm:border-4 ${
                     pathname === "/en/project" || pathname === "/da/project"
                       ? "bg-[#F97316] dark:bg-[#00ce59] border-none"
                       : ""
@@ -391,7 +391,7 @@ export default function Header() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={h("resume")}
-                  className={`block focus-visible:outline focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-[#F97316] dark:focus-visible:outline-[#00ce59] w-[190px] h-[190px] border-4 border-solid border-[#ffffff] z-30 relative text-center hoverable max-sm:w-[100px] max-sm:h-[100px] max-sm:border-4 ${
+                  className={`block hover:no-underline focus-visible:outline focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-[#F97316] dark:focus-visible:outline-[#00ce59] w-[190px] h-[190px] border-4 border-solid border-[#ffffff] z-30 relative text-center hoverable max-sm:w-[100px] max-sm:h-[100px] max-sm:border-4 ${
                     pathname === "/en/resume" || pathname === "/da/resume"
                       ? "bg-[#F97316] dark:bg-[#00ce59] border-none"
                       : ""
@@ -430,7 +430,7 @@ export default function Header() {
                   href={`/${locale}/contact`}
                   aria-label={h("contact")}
                   aria-current={pathname === "/en/contact" || pathname === "/da/contact" ? "page" : undefined}
-                  className={`block focus-visible:outline focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-[#F97316] dark:focus-visible:outline-[#00ce59] w-[190px] h-[190px] border-4 border-solid border-[#ffffff] z-30 relative text-center hoverable max-sm:w-[100px] max-sm:h-[100px] max-sm:border-4 ${
+                  className={`block hover:no-underline focus-visible:outline focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-[#F97316] dark:focus-visible:outline-[#00ce59] w-[190px] h-[190px] border-4 border-solid border-[#ffffff] z-30 relative text-center hoverable max-sm:w-[100px] max-sm:h-[100px] max-sm:border-4 ${
                     pathname === "/en/contact" || pathname === "/da/contact"
                       ? "bg-[#F97316] dark:bg-[#00ce59] border-none"
                       : ""

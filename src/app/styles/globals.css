@@ -247,23 +247,11 @@ a {
   opacity: 60%;
 }
 
-/* `magnifying` 클래스가 활성화되었을 때 스타일 */
-.cursor.magnifying {
-  background-color: black;
-  transform: scale(6);
-  opacity: 60%;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-
-.dark .cursor.magnifying {
-  background-color: white;
-  transform: scale(6);
-  opacity: 60%;
-  display: flex;
-  justify-content: center;
-  align-items: center;
+/* Blinking block caret of the Skills slide's `ls` listing (otherTech.tsx) */
+@keyframes terminal-blink {
+  50% {
+    opacity: 0;
+  }
 }
 
 /* Swiper.js : Pagenation */
@@ -272,6 +260,14 @@ a {
   .swiper-pagination .swiper-pagination-bullet {
     width: 7px !important;
     height: 7px !important;
+  }
+}
+
+/* Swiper gives clickable dots a pointer cursor; hide it where the custom cursor
+   is shown. !important so it wins whichever stylesheet loads last */
+@media (min-width: 769px) {
+  .swiper-pagination-bullet {
+    cursor: none !important;
   }
 }
 
