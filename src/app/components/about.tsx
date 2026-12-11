@@ -18,24 +18,7 @@ import "../styles/globals.css";
 // import required modules
 import { A11y, Keyboard, Mousewheel, Pagination } from "swiper/modules";
 import ShuffleText from "./shuffleText";
-
-// Icons
-import { FaHtml5 } from "react-icons/fa";
-import { FaCss3Alt } from "react-icons/fa";
-import { RiTailwindCssFill } from "react-icons/ri";
-import { FaJs } from "react-icons/fa";
-import { SiTypescript } from "react-icons/si";
-import { FaReact } from "react-icons/fa";
-import { RiNextjsFill } from "react-icons/ri";
-import { SiFlutter } from "react-icons/si";
-import { FaNodeJs } from "react-icons/fa";
-import { SiExpress } from "react-icons/si";
-import { DiMysql } from "react-icons/di";
-import { FaGithub } from "react-icons/fa6";
-import { SiAdobe } from "react-icons/si";
-import { FaFigma } from "react-icons/fa";
-import { IconType } from "react-icons";
-import { FaDocker } from "react-icons/fa";
+import OtherTech from "./otherTech";
 
 export default function About() {
   const locale = useLocale();
@@ -71,60 +54,26 @@ export default function About() {
 
   const h = useTranslations("HomePage");
 
-  const hoverSkills = [
-    { name: "HTML", icon: FaHtml5 },
-    { name: "CSS", icon: FaCss3Alt },
-    { name: "TAILWIND", icon: RiTailwindCssFill },
-    { name: "JS", icon: FaJs },
-    { name: "TS", icon: SiTypescript },
-    { name: "REACT & RN", icon: FaReact },
-    { name: "NEXT", icon: RiNextjsFill },
-    { name: "FLUTTER", icon: SiFlutter },
-    { name: "NODE", icon: FaNodeJs },
-    { name: "EXPRESS", icon: SiExpress },
-    { name: "GIT", icon: FaGithub },
-    { name: "MYSQL", icon: DiMysql },
-    { name: "DOCKER", icon: FaDocker },
-    { name: "ADOBE", icon: SiAdobe },
-    { name: "FIGMA", icon: FaFigma },
+  // Main skills, drawn as bars
+  const graphSkills = [
+    { skill: "REACT & REACT NATIVE", percentage: 90 },
+    { skill: "TYPESCRIPT & JAVASCRIPT", percentage: 90 },
+    { skill: "NEXT.JS", percentage: 80 },
+    { skill: "NODE.JS (HONO, EXPRESS)", percentage: 80 },
+    { skill: "SQL (POSTGRESQL, MYSQL)", percentage: 80 },
+    { skill: "DART & FLUTTER", percentage: 70 },
   ];
 
-  // Decorative skill icon: its name shows in the custom cursor on hover
-  const HoverSkillIcon = ({
-    dataName,
-    icon: Icon,
-  }: {
-    dataName: string;
-    icon: IconType;
-  }) => {
-    return (
-      <motion.span
-        className="bg-orange-500 w-[40px] h-[40px] rounded-full flex items-center justify-center dark:bg-[#88ff69] hoverable2"
-        data-name={dataName}
-        role="img"
-        aria-label={dataName}
-        initial={{ opacity: 0, y: "-35%" }}
-        animate={{
-          opacity: secondSlideAnimation ? 1 : 0,
-          y: secondSlideAnimation ? "0%" : "-35%",
-        }}
-        transition={{ duration: 1.6, ease: "easeInOut" }}
-      >
-        <Icon className="w-[25px] h-[25px] text-white dark:text-black" />
-      </motion.span>
-    );
-  };
-
-  const graphSkills = [
-    { skill: "HTML & CSS", percentage: 100 },
-    { skill: "JAVASCRIPT & TYPESCRIPT", percentage: 90 },
-    { skill: "REACT & REACT NATIVE", percentage: 90 },
-    { skill: "NEXT.JS", percentage: 80 },
-    { skill: "DART & FLUTTER", percentage: 60 },
-    { skill: "NODE.JS", percentage: 80 },
-    { skill: "SQL", percentage: 80 },
-    { skill: "GIT", percentage: 90 },
-    { skill: "DESIGN TOOLS (ADOBE & FIGMA)", percentage: 80 },
+  // Everything else, printed as an `ls` listing under the bars
+  const otherTech = [
+    "Tailwind CSS",
+    "HTML & CSS",
+    "Expo",
+    "Jest",
+    "REST API",
+    "Git",
+    "Figma",
+    "Adobe",
   ];
 
   const GraphSkillsComponent = ({
@@ -135,19 +84,24 @@ export default function About() {
     percentage: number;
   }) => {
     return (
-      <div>
-        <div className="flex justify-between mt-6">
-          <h3>{skill}</h3>
-          <h3 className="text-sm font-normal">{percentage}</h3>
+      <div className="mt-4 [@media(max-height:760px)]:mt-3">
+        <h3>{skill}</h3>
+        <div className="flex items-center gap-3.5 mt-2">
+          {/* faint track: shows where 100 is, so the number reads against it */}
+          <div className="flex-1 bg-orange-500/15 dark:bg-[#88ff69]/15">
+            <motion.div
+              className="h-[5px] bg-orange-500 dark:bg-[#88ff69]"
+              initial={{ width: "0%" }}
+              animate={{
+                width: secondSlideAnimation ? `${percentage}%` : "0%",
+              }}
+              transition={{ duration: 1.5, ease: "easeInOut" }}
+            />
+          </div>
+          <span className="w-7 text-right text-sm font-normal leading-none">
+            {percentage}
+          </span>
         </div>
-        <motion.div
-          className={`h-[5px] bg-orange-500 mt-2 dark:bg-[#88ff69]`}
-          initial={{ width: "0%" }}
-          animate={{
-            width: secondSlideAnimation ? `${percentage}%` : "0%",
-          }}
-          transition={{ duration: 1.5, ease: "easeInOut" }}
-        />
       </div>
     );
   };
@@ -295,35 +249,13 @@ export default function About() {
                         />
                       );
                     })}
-                    {/* hover me! */}
-                    <div className="mt-10 hidden sm:block">
-                      {" "}
-                      <motion.h3
-                        initial={{ opacity: 0, y: "-35%" }}
-                        animate={{
-                          opacity: secondSlideAnimation ? 1 : 0,
-                          y: secondSlideAnimation ? "0%" : "-35%",
-                        }}
-                        transition={{ duration: 0.5, ease: "easeInOut" }}
-                        className="font-medium text-orange-500 dark:text-[#88ff69]"
-                      >
-                        {h("hoverMe")}
-                      </motion.h3>
-                    </div>
                   </div>
 
-                  {/* skills icon */}
-                  <div className="mt-4 gap-4 flex-wrap hidden sm:flex  opacity-60">
-                    {hoverSkills.map((v, i) => {
-                      return (
-                        <HoverSkillIcon
-                          key={i}
-                          dataName={v.name}
-                          icon={v.icon}
-                        />
-                      );
-                    })}
-                  </div>
+                  <OtherTech
+                    items={otherTech}
+                    label={h("otherTech")}
+                    play={secondSlideAnimation}
+                  />
 
                   <motion.h1
                     className="text-[20px] sm:text-[28px] md:text-[30px] text-orange-500 dark:text-[#88ff69] font-mono font-bold xl:text-[40px] mt-6"
