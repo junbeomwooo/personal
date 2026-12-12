@@ -22,7 +22,7 @@ import { A11y, Keyboard, Navigation } from "swiper/modules";
 import ShuffleText from "./shuffleText";
 
 export default function Project() {
-  const [title, setTitle] = useState("WEATHER_APP");
+  const [title, setTitle] = useState("SPUDDLE");
 
   const locale = useLocale();
 
@@ -61,16 +61,153 @@ export default function Project() {
             className="h-auto"
             onSlideChange={(e) => {
               if (e.activeIndex === 0) {
-                setTitle("WEATHER_APP");
+                setTitle("SPUDDLE");
               } else if (e.activeIndex === 1) {
-                setTitle("FOTBOLD");
+                setTitle("WEATHER_APP");
               } else if (e.activeIndex === 2) {
-                setTitle("UNICO");
+                setTitle("FOTBOLD");
               } else if (e.activeIndex === 3) {
+                setTitle("UNICO");
+              } else if (e.activeIndex === 4) {
                 setTitle("NMP");
               }
             }}
           >
+            {/* Spuddle */}
+            <SwiperSlide>
+              <div className="w-full h-auto block xl:flex justify-between gap-[60px] py-4 xl:py-14 px-10 sm:px-20 items-center">
+                {/* photo */}
+                <motion.div
+                  initial={{ scale: 0 }}
+                  animate={{ scale: title === "SPUDDLE" ? 1 : 0 }}
+                  transition={{ duration: 0.5, ease: "easeInOut" }}
+                  className="w-full xl:w-1/2 h-auto hoverable hover:opacity-80"
+                >
+                  <Image
+                    src={
+                      mode === "light"
+                        ? "/spuddle_mockup.jpg"
+                        : "/spuddle_mockup_dark.jpg"
+                    }
+                    alt="Spuddle: Excel Lessons (React Native + Expo + Hono)"
+                    width={3000}
+                    height={2000}
+                    onClick={() => window.open("https://www.spuddleapp.com")}
+                  />
+                </motion.div>
+
+                <div className="w-full xl:w-1/2 mt-4 sm:mt-6 xl:mt-0">
+                  <motion.div
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: title === "SPUDDLE" ? 1 : 0 }}
+                    transition={{ duration: 1, ease: "linear" }}
+                  >
+                    {/* Title and Switch */}
+                    <div className="flex items-center justify-between">
+                      {/* title */}
+                      <h1 className="text-[14px] sm:text-[17px] md:text-[20px] xl:text-[22px]  font-semibold leading-[18px] md:leading-[30px]">
+                        Spuddle: Excel Lessons (React Native + Expo + Hono)
+                      </h1>
+                      {/* dark/ light mode button */}
+                      <Switch
+                        checked={mode === "dark"}
+                        aria-label="Dark mode screenshots"
+                        onChange={() => {
+                          setMode(mode === "light" ? "dark" : "light");
+                        }}
+                        className="group inline-flex h-4 w-8 sm:h-6 sm:w-11 shrink-0 items-center rounded-full bg-orange-500 transition data-[checked]:bg-green-600 hoverable"
+                      >
+                        <span className="size-3 sm:size-4 translate-x-1 rounded-full bg-white transition group-data-[checked]:translate-x-4 sm:group-data-[checked]:translate-x-6 flex items-center justify-center">
+                          {mode === "light" ? (
+                            <LuSunMedium className="scale-75 text-orange-600 font-bold" />
+                          ) : (
+                            <FaRegMoon className="scale-75 text-green-600 font-bold" />
+                          )}
+                        </span>
+                      </Switch>
+                    </div>
+                    {/* period */}
+                    <h2 className="text-[11px] sm:text-[13px] md:text-[16px] xl:text-[18px] mt-2 sm:mt-4 xl:mt-5 text-[#888888] dark:text-[#b4b4b4]">
+                      Dec 2025 - Present
+                    </h2>
+                    {/* Explanation */}
+                    <h3 className="mt-2 sm:mt-4 xl:mt-5 text-[11px] sm:text-[13px] md:text-[16px] xl:text-[18px] leading-[15px] sm:leading-[30px]">
+                      {locale === "en"
+                        ? "A gamified app that teaches Microsoft Excel through bite-sized, interactive lessons. I started as a frontend intern and now work full-stack across the Expo app and the Hono backend on Cloudflare: interactive question types, type-safe REST APIs, and Jest tests. I also helped ship it to the App Store and Google Play."
+                        : "En gamificeret app, der lærer Microsoft Excel gennem korte, interaktive lektioner. Jeg startede som frontend-praktikant og arbejder nu full-stack på tværs af Expo-appen og Hono-backenden på Cloudflare: interaktive spørgsmålstyper, typesikre REST API'er og Jest-tests. Jeg hjalp også med at udgive den i App Store og Google Play."}
+                    </h3>
+                  </motion.div>
+
+                  {/* skills */}
+                  <div className="flex gap-2 mt-4 sm:mt-6 flex-wrap">
+                    {[
+                      "React Native",
+                      "Expo",
+                      "TypeScript",
+                      "NativeWind",
+                      "React Query",
+                      "Zustand",
+                      "Hono",
+                      "Zod",
+                      "Cloudflare",
+                      "Drizzle",
+                      "Jest",
+                      "TestFlight",
+                      "GitHub",
+                    ].map((skill) => (
+                      <motion.h1
+                        key={skill}
+                        className="px-1 sm:px-3 py-0.5 sm:py-1 bg-orange-500 dark:bg-green-600 text-[10px] sm:text-sm rounded-lg text-white font-semibold"
+                        initial={{ scale: 0 }}
+                        animate={{ scale: title === "SPUDDLE" ? 1 : 0 }}
+                        transition={{ duration: 0.5, ease: "easeInOut" }}
+                      >
+                        {skill}
+                      </motion.h1>
+                    ))}
+                  </div>
+
+                  {/* buttons: store pages open in a new tab */}
+                  <div className="flex justify-between mt-6 sm:mt-11 gap-10">
+                    <motion.button
+                      className="bg-none w-1/2 py-3 text-orange-500 font-medium border-2 border-solid border-orange-500 hover:no-underline hoverable hover:bg-orange-500 hover:text-white hover:dark:text-white dark:border-green-500 dark:text-green-500 hover:dark:bg-green-500 text-[13px] sm:text-base"
+                      onClick={() =>
+                        window.open(
+                          "https://apps.apple.com/us/app/spuddle-excel-lessons/id6783366175"
+                        )
+                      }
+                      initial={{ scale: 0 }}
+                      animate={{ scale: title === "SPUDDLE" ? 1 : 0 }}
+                      transition={{ duration: 0.5, ease: "easeInOut" }}
+                      whileHover={{
+                        scale: 1.05,
+                        transition: { duration: 0.2, ease: "easeInOut" },
+                      }}
+                    >
+                      App Store
+                    </motion.button>
+                    <motion.button
+                      className="bg-none w-1/2 py-3 text-orange-500 font-medium border-2 border-solid border-orange-500 hover:no-underline hoverable hover:bg-orange-500 hover:text-white hover:dark:text-white dark:border-green-500 dark:text-green-500 hover:dark:bg-green-500 text-[13px] sm:text-base"
+                      onClick={() =>
+                        window.open(
+                          "https://play.google.com/store/apps/details?id=com.spuddle.spuddleapp"
+                        )
+                      }
+                      initial={{ scale: 0 }}
+                      animate={{ scale: title === "SPUDDLE" ? 1 : 0 }}
+                      transition={{ duration: 0.5, ease: "easeInOut" }}
+                      whileHover={{
+                        scale: 1.05,
+                        transition: { duration: 0.2, ease: "easeInOut" },
+                      }}
+                    >
+                      Google Play
+                    </motion.button>
+                  </div>
+                </div>
+              </div>
+            </SwiperSlide>
+
             {/* Weather App */}
             <SwiperSlide>
               <div className="w-full h-auto block xl:flex justify-between gap-[60px] py-4 xl:py-14 px-10 sm:px-20 items-center">
@@ -142,62 +279,25 @@ export default function Project() {
 
                   {/* skills */}
                   <div className="flex gap-2 mt-4 sm:mt-6 flex-wrap">
-                    <motion.h1
-                      className="px-1 sm:px-3 py-0.5 sm:py-1 bg-orange-500 dark:bg-green-600 text-[10px] sm:text-sm rounded-lg text-white font-semibold"
-                      initial={{ scale: 0 }}
-                      animate={{ scale: title === "WEATHER_APP" ? 1 : 0 }}
-                      transition={{ duration: 0.5, ease: "easeInOut" }}
-                    >
-                      HTML
-                    </motion.h1>
-                    <motion.h1
-                      className="px-1 sm:px-3 py-0.5 sm:py-1 bg-orange-500 dark:bg-green-600 text-[10px] sm:text-sm rounded-lg text-white font-semibold"
-                      initial={{ scale: 0 }}
-                      animate={{ scale: title === "WEATHER_APP" ? 1 : 0 }}
-                      transition={{ duration: 0.5, ease: "easeInOut" }}
-                    >
-                      CSS
-                    </motion.h1>
-                    <motion.h1
-                      className="px-1 sm:px-3 py-0.5 sm:py-1 bg-orange-500 dark:bg-green-600 text-[10px] sm:text-sm rounded-lg text-white font-semibold"
-                      initial={{ scale: 0 }}
-                      animate={{ scale: title === "WEATHER_APP" ? 1 : 0 }}
-                      transition={{ duration: 0.5, ease: "easeInOut" }}
-                    >
-                      NativeWind
-                    </motion.h1>
-                    <motion.h1
-                      className="px-1 sm:px-3 py-0.5 sm:py-1 bg-orange-500 dark:bg-green-600 text-[10px] sm:text-sm rounded-lg text-white font-semibold"
-                      initial={{ scale: 0 }}
-                      animate={{ scale: title === "WEATHER_APP" ? 1 : 0 }}
-                      transition={{ duration: 0.5, ease: "easeInOut" }}
-                    >
-                      TypeScript
-                    </motion.h1>
-                    <motion.h1
-                      className="px-1 sm:px-3 py-0.5 sm:py-1 bg-orange-500 dark:bg-green-600 text-[10px] sm:text-sm rounded-lg text-white font-semibold"
-                      initial={{ scale: 0 }}
-                      animate={{ scale: title === "WEATHER_APP" ? 1 : 0 }}
-                      transition={{ duration: 0.5, ease: "easeInOut" }}
-                    >
-                      React Native
-                    </motion.h1>
-                    <motion.h1
-                      className="px-1 sm:px-3 py-0.5 sm:py-1 bg-orange-500 dark:bg-green-600 text-[10px] sm:text-sm rounded-lg text-white font-semibold"
-                      initial={{ scale: 0 }}
-                      animate={{ scale: title === "WEATHER_APP" ? 1 : 0 }}
-                      transition={{ duration: 0.5, ease: "easeInOut" }}
-                    >
-                      Expo
-                    </motion.h1>
-                    <motion.h1
-                      className="px-1 sm:px-3 py-0.5 sm:py-1 bg-orange-500 dark:bg-green-600 text-[10px] sm:text-sm rounded-lg text-white font-semibold"
-                      initial={{ scale: 0 }}
-                      animate={{ scale: title === "WEATHER_APP" ? 1 : 0 }}
-                      transition={{ duration: 0.5, ease: "easeInOut" }}
-                    >
-                      Github
-                    </motion.h1>
+                    {[
+                      "React Native",
+                      "Expo",
+                      "TypeScript",
+                      "NativeWind",
+                      "React Native Maps",
+                      "EAS",
+                      "GitHub",
+                    ].map((skill) => (
+                      <motion.h1
+                        key={skill}
+                        className="px-1 sm:px-3 py-0.5 sm:py-1 bg-orange-500 dark:bg-green-600 text-[10px] sm:text-sm rounded-lg text-white font-semibold"
+                        initial={{ scale: 0 }}
+                        animate={{ scale: title === "WEATHER_APP" ? 1 : 0 }}
+                        transition={{ duration: 0.5, ease: "easeInOut" }}
+                      >
+                        {skill}
+                      </motion.h1>
+                    ))}
                   </div>
 
                   {/* buttons */}
@@ -234,7 +334,7 @@ export default function Project() {
                         transition: { duration: 0.2, ease: "easeInOut" },
                       }}
                     >
-                      View on Github
+                      View on GitHub
                     </motion.button>
                   </div>
                 </div>
@@ -308,62 +408,25 @@ export default function Project() {
 
                   {/* skills */}
                   <div className="flex gap-2 mt-4 sm:mt-6 flex-wrap">
-                    <motion.h1
-                      className="px-1 sm:px-3 py-0.5 sm:py-1 bg-orange-500 dark:bg-green-600 text-[10px] sm:text-sm rounded-lg text-white font-semibold"
-                      initial={{ scale: 0 }}
-                      animate={{ scale: title === "FOTBOLD" ? 1 : 0 }}
-                      transition={{ duration: 0.5, ease: "easeInOut" }}
-                    >
-                      HTML
-                    </motion.h1>
-                    <motion.h1
-                      className="px-1 sm:px-3 py-0.5 sm:py-1 bg-orange-500 dark:bg-green-600 text-[10px] sm:text-sm rounded-lg text-white font-semibold"
-                      initial={{ scale: 0 }}
-                      animate={{ scale: title === "FOTBOLD" ? 1 : 0 }}
-                      transition={{ duration: 0.5, ease: "easeInOut" }}
-                    >
-                      CSS
-                    </motion.h1>
-                    <motion.h1
-                      className="px-1 sm:px-3 py-0.5 sm:py-1 bg-orange-500 dark:bg-green-600 text-[10px] sm:text-sm rounded-lg text-white font-semibold"
-                      initial={{ scale: 0 }}
-                      animate={{ scale: title === "FOTBOLD" ? 1 : 0 }}
-                      transition={{ duration: 0.5, ease: "easeInOut" }}
-                    >
-                      Tailwind CSS
-                    </motion.h1>
-                    <motion.h1
-                      className="px-1 sm:px-3 py-0.5 sm:py-1 bg-orange-500 dark:bg-green-600 text-[10px] sm:text-sm rounded-lg text-white font-semibold"
-                      initial={{ scale: 0 }}
-                      animate={{ scale: title === "FOTBOLD" ? 1 : 0 }}
-                      transition={{ duration: 0.5, ease: "easeInOut" }}
-                    >
-                      TypeScript
-                    </motion.h1>
-                    <motion.h1
-                      className="px-1 sm:px-3 py-0.5 sm:py-1 bg-orange-500 dark:bg-green-600 text-[10px] sm:text-sm rounded-lg text-white font-semibold"
-                      initial={{ scale: 0 }}
-                      animate={{ scale: title === "FOTBOLD" ? 1 : 0 }}
-                      transition={{ duration: 0.5, ease: "easeInOut" }}
-                    >
-                      Next.js
-                    </motion.h1>
-                    <motion.h1
-                      className="px-1 sm:px-3 py-0.5 sm:py-1 bg-orange-500 dark:bg-green-600 text-[10px] sm:text-sm rounded-lg text-white font-semibold"
-                      initial={{ scale: 0 }}
-                      animate={{ scale: title === "FOTBOLD" ? 1 : 0 }}
-                      transition={{ duration: 0.5, ease: "easeInOut" }}
-                    >
-                      Vercel
-                    </motion.h1>
-                    <motion.h1
-                      className="px-1 sm:px-3 py-0.5 sm:py-1 bg-orange-500 dark:bg-green-600 text-[10px] sm:text-sm rounded-lg text-white font-semibold"
-                      initial={{ scale: 0 }}
-                      animate={{ scale: title === "FOTBOLD" ? 1 : 0 }}
-                      transition={{ duration: 0.5, ease: "easeInOut" }}
-                    >
-                      Github
-                    </motion.h1>
+                    {[
+                      "Next.js",
+                      "TypeScript",
+                      "Tailwind CSS",
+                      "Redux",
+                      "next-intl",
+                      "Vercel",
+                      "GitHub",
+                    ].map((skill) => (
+                      <motion.h1
+                        key={skill}
+                        className="px-1 sm:px-3 py-0.5 sm:py-1 bg-orange-500 dark:bg-green-600 text-[10px] sm:text-sm rounded-lg text-white font-semibold"
+                        initial={{ scale: 0 }}
+                        animate={{ scale: title === "FOTBOLD" ? 1 : 0 }}
+                        transition={{ duration: 0.5, ease: "easeInOut" }}
+                      >
+                        {skill}
+                      </motion.h1>
+                    ))}
                   </div>
 
                   {/* buttons */}
@@ -396,7 +459,7 @@ export default function Project() {
                         transition: { duration: 0.2, ease: "easeInOut" },
                       }}
                     >
-                      View on Github
+                      View on GitHub
                     </motion.button>
                   </div>
                 </div>
@@ -463,94 +526,27 @@ export default function Project() {
 
                   {/* skills */}
                   <div className="flex gap-2 mt-4 sm:mt-6 flex-wrap">
-                    <motion.h1
-                      className="px-1 sm:px-3 py-0.5 sm:py-1 bg-orange-500 dark:bg-green-600 text-[10px] sm:text-sm rounded-lg text-white font-semibold"
-                      initial={{ scale: 0 }}
-                      animate={{ scale: title === "UNICO" ? 1 : 0 }}
-                      transition={{ duration: 0.5, ease: "easeInOut" }}
-                    >
-                      HTML
-                    </motion.h1>
-                    <motion.h1
-                      className="px-1 sm:px-3 py-0.5 sm:py-1 bg-orange-500 dark:bg-green-600 text-[10px] sm:text-sm rounded-lg text-white font-semibold"
-                      initial={{ scale: 0 }}
-                      animate={{ scale: title === "UNICO" ? 1 : 0 }}
-                      transition={{ duration: 0.5, ease: "easeInOut" }}
-                    >
-                      CSS
-                    </motion.h1>
-                    <motion.h1
-                      className="px-1 sm:px-3 py-0.5 sm:py-1 bg-orange-500 dark:bg-green-600 text-[10px] sm:text-sm rounded-lg text-white font-semibold"
-                      initial={{ scale: 0 }}
-                      animate={{ scale: title === "UNICO" ? 1 : 0 }}
-                      transition={{ duration: 0.5, ease: "easeInOut" }}
-                    >
-                      Styled-components
-                    </motion.h1>
-                    <motion.h1
-                      className="px-1 sm:px-3 py-0.5 sm:py-1 bg-orange-500 dark:bg-green-600 text-[10px] sm:text-sm rounded-lg text-white font-semibold"
-                      initial={{ scale: 0 }}
-                      animate={{ scale: title === "UNICO" ? 1 : 0 }}
-                      transition={{ duration: 0.5, ease: "easeInOut" }}
-                    >
-                      JavaScript
-                    </motion.h1>
-                    <motion.h1
-                      className="px-1 sm:px-3 py-0.5 sm:py-1 bg-orange-500 dark:bg-green-600 text-[10px] sm:text-sm rounded-lg text-white font-semibold"
-                      initial={{ scale: 0 }}
-                      animate={{ scale: title === "UNICO" ? 1 : 0 }}
-                      transition={{ duration: 0.5, ease: "easeInOut" }}
-                    >
-                      React
-                    </motion.h1>
-                    <motion.h1
-                      className="px-1 sm:px-3 py-0.5 sm:py-1 bg-orange-500 dark:bg-green-600 text-[10px] sm:text-sm rounded-lg text-white font-semibold"
-                      initial={{ scale: 0 }}
-                      animate={{ scale: title === "UNICO" ? 1 : 0 }}
-                      transition={{ duration: 0.5, ease: "easeInOut" }}
-                    >
-                      Redux
-                    </motion.h1>
-                    <motion.h1
-                      className="px-1 sm:px-3 py-0.5 sm:py-1 bg-orange-500 dark:bg-green-600 text-[10px] sm:text-sm rounded-lg text-white font-semibold"
-                      initial={{ scale: 0 }}
-                      animate={{ scale: title === "UNICO" ? 1 : 0 }}
-                      transition={{ duration: 0.5, ease: "easeInOut" }}
-                    >
-                      Node.js
-                    </motion.h1>
-                    <motion.h1
-                      className="px-1 sm:px-3 py-0.5 sm:py-1 bg-orange-500 dark:bg-green-600 text-[10px] sm:text-sm rounded-lg text-white font-semibold"
-                      initial={{ scale: 0 }}
-                      animate={{ scale: title === "UNICO" ? 1 : 0 }}
-                      transition={{ duration: 0.5, ease: "easeInOut" }}
-                    >
-                      Express
-                    </motion.h1>
-                    <motion.h1
-                      className="px-1 sm:px-3 py-0.5 sm:py-1 bg-orange-500 dark:bg-green-600 text-[10px] sm:text-sm rounded-lg text-white font-semibold"
-                      initial={{ scale: 0 }}
-                      animate={{ scale: title === "UNICO" ? 1 : 0 }}
-                      transition={{ duration: 0.5, ease: "easeInOut" }}
-                    >
-                      MySQL
-                    </motion.h1>
-                    <motion.h1
-                      className="px-1 sm:px-3 py-0.5 sm:py-1 bg-orange-500 dark:bg-green-600 text-[10px] sm:text-sm rounded-lg text-white font-semibold"
-                      initial={{ scale: 0 }}
-                      animate={{ scale: title === "UNICO" ? 1 : 0 }}
-                      transition={{ duration: 0.5, ease: "easeInOut" }}
-                    >
-                      OCI
-                    </motion.h1>
-                    <motion.h1
-                      className="px-1 sm:px-3 py-0.5 sm:py-1 bg-orange-500 dark:bg-green-600 text-[10px] sm:text-sm rounded-lg text-white font-semibold"
-                      initial={{ scale: 0 }}
-                      animate={{ scale: title === "UNICO" ? 1 : 0 }}
-                      transition={{ duration: 0.5, ease: "easeInOut" }}
-                    >
-                      Github
-                    </motion.h1>
+                    {[
+                      "React",
+                      "JavaScript",
+                      "styled-components",
+                      "Redux",
+                      "Node.js",
+                      "Express",
+                      "MySQL",
+                      "OCI",
+                      "GitHub",
+                    ].map((skill) => (
+                      <motion.h1
+                        key={skill}
+                        className="px-1 sm:px-3 py-0.5 sm:py-1 bg-orange-500 dark:bg-green-600 text-[10px] sm:text-sm rounded-lg text-white font-semibold"
+                        initial={{ scale: 0 }}
+                        animate={{ scale: title === "UNICO" ? 1 : 0 }}
+                        transition={{ duration: 0.5, ease: "easeInOut" }}
+                      >
+                        {skill}
+                      </motion.h1>
+                    ))}
                   </div>
                   {/* buttons */}
                   <div className="flex justify-between mt-6 sm:mt-11 gap-10">
@@ -584,7 +580,7 @@ export default function Project() {
                         transition: { duration: 0.2, ease: "easeInOut" },
                       }}
                     >
-                      View on Github
+                      View on GitHub
                     </motion.button>
                   </div>
                 </div>
@@ -647,54 +643,22 @@ export default function Project() {
 
                   {/* skills */}
                   <div className="flex gap-2 mt-4 sm:mt-6 flex-wrap">
-                    <motion.h1
-                      className="px-1 sm:px-3 py-0.5 sm:py-1 bg-orange-500 dark:bg-green-600 text-[10px] sm:text-sm rounded-lg text-white font-semibold"
-                      initial={{ scale: 0 }}
-                      animate={{ scale: title === "NMP" ? 1 : 0 }}
-                      transition={{ duration: 0.5, ease: "easeInOut" }}
-                    >
-                      HTML
-                    </motion.h1>
-                    <motion.h1
-                      className="px-1 sm:px-3 py-0.5 sm:py-1 bg-orange-500 dark:bg-green-600 text-[10px] sm:text-sm rounded-lg text-white font-semibold"
-                      initial={{ scale: 0 }}
-                      animate={{ scale: title === "NMP" ? 1 : 0 }}
-                      transition={{ duration: 0.5, ease: "easeInOut" }}
-                    >
-                      CSS
-                    </motion.h1>
-                    <motion.h1
-                      className="px-1 sm:px-3 py-0.5 sm:py-1 bg-orange-500 dark:bg-green-600 text-[10px] sm:text-sm rounded-lg text-white font-semibold"
-                      initial={{ scale: 0 }}
-                      animate={{ scale: title === "NMP" ? 1 : 0 }}
-                      transition={{ duration: 0.5, ease: "easeInOut" }}
-                    >
-                      TypeScript
-                    </motion.h1>
-                    <motion.h1
-                      className="px-1 sm:px-3 py-0.5 sm:py-1 bg-orange-500 dark:bg-green-600 text-[10px] sm:text-sm rounded-lg text-white font-semibold"
-                      initial={{ scale: 0 }}
-                      animate={{ scale: title === "NMP" ? 1 : 0 }}
-                      transition={{ duration: 0.5, ease: "easeInOut" }}
-                    >
-                      Next.js
-                    </motion.h1>
-                    <motion.h1
-                      className="px-1 sm:px-3 py-0.5 sm:py-1 bg-orange-500 dark:bg-green-600 text-[10px] sm:text-sm rounded-lg text-white font-semibold"
-                      initial={{ scale: 0 }}
-                      animate={{ scale: title === "NMP" ? 1 : 0 }}
-                      transition={{ duration: 0.5, ease: "easeInOut" }}
-                    >
-                      Vercel
-                    </motion.h1>
-                    <motion.h1
-                      className="px-1 sm:px-3 py-0.5 sm:py-1 bg-orange-500 dark:bg-green-600 text-[10px] sm:text-sm rounded-lg text-white font-semibold"
-                      initial={{ scale: 0 }}
-                      animate={{ scale: title === "NMP" ? 1 : 0 }}
-                      transition={{ duration: 0.5, ease: "easeInOut" }}
-                    >
-                      Github
-                    </motion.h1>
+                    {[
+                      "Next.js",
+                      "TypeScript",
+                      "Vercel",
+                      "GitHub",
+                    ].map((skill) => (
+                      <motion.h1
+                        key={skill}
+                        className="px-1 sm:px-3 py-0.5 sm:py-1 bg-orange-500 dark:bg-green-600 text-[10px] sm:text-sm rounded-lg text-white font-semibold"
+                        initial={{ scale: 0 }}
+                        animate={{ scale: title === "NMP" ? 1 : 0 }}
+                        transition={{ duration: 0.5, ease: "easeInOut" }}
+                      >
+                        {skill}
+                      </motion.h1>
+                    ))}
                   </div>
                   {/* buttons */}
                   <div className="flex justify-between mt-6 sm:mt-11 gap-10">
@@ -728,7 +692,7 @@ export default function Project() {
                         transition: { duration: 0.2, ease: "easeInOut" },
                       }}
                     >
-                      View on Github
+                      View on GitHub
                     </motion.button>
                   </div>
                 </div>
