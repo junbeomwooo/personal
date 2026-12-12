@@ -37,5 +37,13 @@
     "contactTitle": "Kontakt - Junbeom Woo",
     "contactDescription": "Kontakt Junbeom Woo via e-mail, GitHub eller LinkedIn.",
     "ogAlt": "Junbeom Woos portfolio: forside i terminalstil"
+  },
+
+  "Projects": {
+    "spuddle": "En gamificeret app, der lærer Microsoft Excel gennem korte, interaktive lektioner. Jeg startede som frontend-praktikant og arbejder nu full-stack på tværs af Expo-appen og Hono-backenden på Cloudflare: interaktive spørgsmålstyper, typesikre REST API'er og Jest-tests. Jeg hjalp også med at udgive den i App Store og Google Play.",
+    "weather": "En tværplatforms-vejrapp til iOS og Android, bygget med React Native og Expo. Den giver aktuelle, time-for-time og daglige vejrudsigter. Appen justerer automatisk sit tema i henhold til lokal solopgang og solnedgang, og brugere kan gemme deres foretrukne byer og se dem på et kort med detaljerede vejrdata.",
+    "fotbold": "Denne hjemmeside bruger API-Football platformen til at levere live fodboldresultater og information om kampe, spillere, hold og ligaer. Den understøtter engelsk, dansk og koreansk, og tilbyder både mørk og lys tema for en optimeret brugeroplevelse. Inspireret af FotMob tilbyder den omfattende og tilgængelig fodbolddata.",
+    "unico": "Jeg har oprettet et virtuelt brand ved navn ‘UNICO’, der specialiserer sig i at sælge solbriller og briller gennem en responsiv hjemmeside. Siden sikrer smidig kommunikation mellem kunder og data ved hjælp af en backend-server. Derudover implementerede jeg effektiv databehandling og hentning i dynamiske webapplikationer ved hjælp af MySQL.",
+    "nmp": "Jeg udviklede et filmsite kaldet “NMP” som en del af et mini-projekt for at øve mig i Next.js. Sitet præsenterer populære, aktuelle film og tilbyder detaljerede oplysninger om hver film. Derudover indeholder det relaterede YouTube-videoer og anbefalinger til lignende film."
   }
 }
