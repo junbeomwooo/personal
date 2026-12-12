@@ -157,7 +157,7 @@ export default function TerminalStack() {
       {
         title: "~/projects", shortcut: "2",
         x: 440, y: 200, w: 340, depth: 0.85,
-        lines: [["$ ls projects/", "prompt"], ["weather_app/   fotbold/"], ["unico/         nmp/"]],
+        lines: [["$ ls projects/", "prompt"], ["spuddle/   weather_app/   fotbold/"], ["unico/     nmp/"]],
         links: [{ href: "/project", label: "cd ~/projects", description: h("project"), kind: "page" }],
       },
       {
