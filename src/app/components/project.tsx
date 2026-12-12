@@ -1,7 +1,7 @@
 "use client";
 
 import { AnimatePresence } from "framer-motion";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useTheme } from "next-themes";
 
 import { Swiper, SwiperSlide } from "swiper/react";
@@ -20,10 +20,17 @@ export default function Project() {
   // index of the slide in view
   const [active, setActive] = useState(0);
 
-  const { theme } = useTheme();
+  const { resolvedTheme } = useTheme();
 
-  // light/dark screenshots, shared by every card's switch
-  const [mode, setMode] = useState(theme);
+  // The server has no theme, so hold it back until mounted or hydration would
+  // disagree; undefined renders the dark screenshot, matching defaultTheme.
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
+
+  // light/dark screenshots follow the site theme until a card's switch overrides
+  // them; the override is shared by every card
+  const [override, setOverride] = useState<"light" | "dark">();
+  const mode = override ?? (mounted ? resolvedTheme : undefined);
 
   return (
     <AnimatePresence>
@@ -61,7 +68,7 @@ export default function Project() {
                   active={i === active}
                   mode={mode}
                   onToggleMode={() =>
-                    setMode(mode === "light" ? "dark" : "light")
+                    setOverride(mode === "light" ? "dark" : "light")
                   }
                 />
               </SwiperSlide>
