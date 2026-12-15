@@ -37,5 +37,13 @@
     "contactTitle": "Contact - Junbeom Woo",
     "contactDescription": "Get in touch with Junbeom Woo by email, GitHub or LinkedIn.",
     "ogAlt": "Junbeom Woo's portfolio: terminal-style home screen"
+  },
+
+  "Projects": {
+    "spuddle": "A gamified app that teaches Microsoft Excel through bite-sized, interactive lessons. I started as a frontend intern and now work full-stack across the Expo app and the Hono backend on Cloudflare: interactive question types, type-safe REST APIs, and Jest tests. I also helped ship it to the App Store and Google Play.",
+    "weather": "A cross-platform weather app for iOS and Android, built with React Native and Expo. It provides current, hourly, and daily forecasts. The app automatically adjusts its theme according to local sunrise and sunset times, allows users to save their favorite cities, and view them on a map with detailed weather information.",
+    "fotbold": "This website uses the API-Football platform to provide real-time football scores and information on matches, players, teams, and leagues. It supports English, Danish,and Korean, with both dark and light themes for an optimized user experience. Inspired by FotMob, it offers comprehensive and accessible football data.",
+    "unico": "I created a virtual brand named ‘UNICO’ specializing in selling sunglasses and eyeglasses through a responsive website. The site ensures smooth communication between clients and data with a backend server. Additionally, I implemented efficient data processing and retrieval in dynamic web applications using MySQL.",
+    "nmp": "I developed a movie chart site named “NMP” as part of a mini-project to practice Next.js. The site showcases popular recent movies, offering detailed information about each movie. Additionally, it provides related YouTube videos and recommendations for similar movies."
   }
 }
