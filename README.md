@@ -69,16 +69,23 @@ Moreover, in the portfolio section, you can find various projects I created as p
 │   │   │       └── route.tsx
 │   │   ├── components
 │   │   │   ├── about.tsx
+│   │   │   ├── aboutSlide.tsx
 │   │   │   ├── contact.tsx
 │   │   │   ├── customCursor.tsx
 │   │   │   ├── header.tsx
 │   │   │   ├── loading.tsx
 │   │   │   ├── main.tsx
 │   │   │   ├── mainContent.tsx
+│   │   │   ├── menuTile.tsx
+│   │   │   ├── otherTech.tsx
 │   │   │   ├── project.tsx
+│   │   │   ├── projectSlide.tsx
 │   │   │   ├── secondBackground.tsx
+│   │   │   ├── shuffleText.tsx
+│   │   │   ├── skillBar.tsx
 │   │   │   ├── terminalStack.module.css
-│   │   │   └── terminalStack.tsx
+│   │   │   ├── terminalStack.tsx
+│   │   │   └── timeline.tsx
 │   │   ├── context
 │   │   │   ├── CursorContext.tsx
 │   │   │   └── theme-provider.tsx
@@ -86,8 +93,11 @@ Moreover, in the portfolio section, you can find various projects I created as p
 │   │   │   ├── Pretendard-LICENSE.txt
 │   │   │   └── Pretendard-Regular.subset.91.woff2
 │   │   ├── lib
+│   │   │   ├── menu.ts
+│   │   │   ├── projects.ts
 │   │   │   ├── seo.ts
-│   │   │   └── site.ts
+│   │   │   ├── site.ts
+│   │   │   └── skills.ts
 │   │   ├── robots.ts
 │   │   ├── sitemap.ts
 │   │   └── styles

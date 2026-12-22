@@ -1,39 +1,34 @@
 "use client";
 
-import { useLocale } from "next-intl";
 import { useEffect, useRef, useState } from "react";
+import { useLocale } from "next-intl";
 import { useTheme } from "next-themes";
 import { motion, AnimatePresence } from "framer-motion";
 import { useRouter } from "next/navigation";
-import Link from "next/link";
 
 import { LuSunMedium } from "react-icons/lu";
 import { BiCategory } from "react-icons/bi";
 import { IoClose } from "react-icons/io5";
 import { FaRegMoon } from "react-icons/fa";
-import { useTranslations } from "next-intl";
-import { usePathname } from "next/navigation";
 
-import { MdHomeFilled } from "react-icons/md";
-import { IoIosInformationCircleOutline } from "react-icons/io";
-import { FaCode } from "react-icons/fa6";
-import { PiReadCvLogo } from "react-icons/pi";
-import { IoMdContact } from "react-icons/io";
+import MenuTile from "./menuTile";
+import { menuRows } from "@/app/lib/menu";
 
-// Menu tiles keep their framer-motion animations but render as real links
-const MotionLink = motion.create(Link);
+// The header items slide down from above as the page opens
+const dropIn = (duration: number) =>
+  ({
+    initial: { y: -30, opacity: 0 },
+    animate: { y: 0, opacity: 1 },
+    transition: { ease: "easeOut", duration },
+  }) as const;
 
 export default function Header() {
   const router = useRouter();
+  const locale = useLocale();
 
-  const pathname = usePathname();
+  // the saved theme, or the system's when the saved one is "system"
+  const { resolvedTheme: currentTheme, setTheme } = useTheme();
 
-  const { systemTheme, theme, setTheme } = useTheme();
-
-  // 테마 선택전엔 테마가 비어있을테니 시스템 테마를 가져다씀
-  const currentTheme = theme === "system" ? systemTheme : theme;
-
-  // 메뉴가 열렸을때와 닫혔을떄를 판별하기 위한 상태값
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
 
@@ -49,39 +44,24 @@ export default function Header() {
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [isMenuOpen]);
 
-  // 첫번째 애니메이션이 실행된 뒤의 두번째 애니메이션을 실행하기 위한 상태값
+  // the language and theme buttons wait until the logo and menu button are in
   const [secondAnimation, setSecondAnimation] = useState(false);
 
-  /** 페이지 이동 */
+  // the same page in the other language
+  const otherLocale = locale === "en" ? "da" : "en";
   const changeLan = (lan: string): void => {
     const changeUrl = window.location.pathname.replace(/^\/[a-z]{2}/, lan);
     router.push(`/${changeUrl}`);
   };
 
-  /** 현재 언어 locale 정보 */
-  const locale = useLocale();
-
-  const h = useTranslations("HomePage");
-
   return (
     <>
       <div className="fixed w-full mt-2 sm:mt-6 z-30 max-w-[1921px]">
         <div className="flex justify-between items-center w-100vh mx-6 md:mx-10 lg:mx-20 ">
-          {/* 로고 */}
+          {/* logo */}
           <div>
             <motion.div
-              initial={{
-                y: -30,
-                opacity: 0,
-              }}
-              animate={{
-                y: 0,
-                opacity: 1,
-              }}
-              transition={{
-                ease: "easeOut",
-                duration: 1,
-              }}
+              {...dropIn(1)}
               onAnimationComplete={() => setSecondAnimation(true)}
             >
               <button
@@ -95,58 +75,25 @@ export default function Header() {
             </motion.div>
           </div>
 
-          {/* 각종메뉴들 */}
+          {/* buttons */}
           <div className="flex items-center">
-            {/* 언어 변경 */}
+            {/* language */}
             {secondAnimation && (
-              <motion.div
-                initial={{
-                  y: -30,
-                  opacity: 0,
-                }}
-                animate={{
-                  y: 0,
-                  opacity: 1,
-                }}
-                transition={{
-                  ease: "easeOut",
-                  duration: 1.5,
-                }}
-              >
-                {locale === "en" ? (
-                  <button
-                    onClick={() => changeLan("da")}
-                    className="p-1 sm:p-4 hoverable"
-                  >
-                    <h1 className="hoverable text-base">DA</h1>
-                  </button>
-                ) : (
-                  <button
-                    onClick={() => changeLan("en")}
-                    className="p-1 sm:p-4 hoverable"
-                  >
-                    <h1 className="hoverable text-base">EN</h1>
-                  </button>
-                )}
+              <motion.div {...dropIn(1.5)}>
+                <button
+                  onClick={() => changeLan(otherLocale)}
+                  className="p-1 sm:p-4 hoverable"
+                >
+                  <h1 className="hoverable text-base">
+                    {otherLocale.toUpperCase()}
+                  </h1>
+                </button>
               </motion.div>
             )}
 
-            {/* 다크/라이트 모드 */}
+            {/* light / dark theme */}
             {secondAnimation && (
-              <motion.div
-                initial={{
-                  y: -30,
-                  opacity: 0,
-                }}
-                animate={{
-                  y: 0,
-                  opacity: 1,
-                }}
-                transition={{
-                  ease: "easeOut",
-                  duration: 1.5,
-                }}
-              >
+              <motion.div {...dropIn(1.5)}>
                 <button
                   className="p-1 sm:p-4 flex justify-center hoverable w-[48px] sm:w-[55px]"
                   aria-label={
@@ -191,20 +138,9 @@ export default function Header() {
               </motion.div>
             )}
 
-            {/* 메뉴바 */}
+            {/* menu button */}
             <motion.div
-              initial={{
-                y: -30,
-                opacity: 0,
-              }}
-              animate={{
-                y: 0,
-                opacity: 1,
-              }}
-              transition={{
-                ease: "easeOut",
-                duration: 1,
-              }}
+              {...dropIn(1)}
               onAnimationComplete={() => setSecondAnimation(true)}
             >
               <button
@@ -216,7 +152,7 @@ export default function Header() {
               >
                 <AnimatePresence mode="wait" initial={false}>
                   {isMenuOpen ? (
-                    // X 아이콘 (메뉴가 열렸을 때)
+                    // X icon (menu open)
                     <motion.span
                       key="close"
                       className="block"
@@ -230,7 +166,7 @@ export default function Header() {
                       </span>
                     </motion.span>
                   ) : (
-                    // 햄버거 아이콘 (메뉴가 닫혔을 때)
+                    // grid icon (menu closed)
                     <motion.span
                       key="open"
                       className="block"
@@ -264,208 +200,23 @@ export default function Header() {
               transition={{ duration: 0.2, ease: "linear" }}
             />
             <div className="absolute pt-24 left-1/2 top-1/2 transform -translate-x-1/2 -translate-y-1/2 z-20">
-              <div className="flex items-center justify-center w-full gap-10 max-sm:gap-4">
-                {/* home */}
-                <MotionLink
-                  href="/"
-                  aria-label={h("home")}
-                  aria-current={pathname === "/en" || pathname === "/da" ? "page" : undefined}
-                  className={`block hover:no-underline focus-visible:outline focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-[#F97316] dark:focus-visible:outline-[#00ce59] w-[190px] h-[190px] border-4 border-solid border-[#ffffff] z-30 relative text-center hoverable max-sm:w-[100px] max-sm:h-[100px] max-sm:border-4 ${
-                    pathname === "/en" || pathname === "/da"
-                      ? "bg-[#F97316] dark:bg-[#00ce59] border-none"
-                      : ""
-                  }`}
-                  initial={{ scale: 0, opacity: "0%" }}
-                  animate={{ scale: 1, opacity: "100%" }}
-                  exit={{ scale: 0, opacity: "0%" }}
-                  transition={{ duration: 0.5, ease: "easeInOut" }}
-                  whileHover={{
-                    backgroundColor:
-                      currentTheme === "light" ? "#F97316" : "#00ce59",
-                    borderColor:
-                      currentTheme === "light" ? "#F97316" : "#00ce59",
-                    transition: { duration: 0.2, ease: "linear" },
-                  }}
-                  onClick={() => setIsMenuOpen(false)}
+              {menuRows.map((row, i) => (
+                <div
+                  key={i}
+                  className={`flex items-center justify-center w-full gap-10 max-sm:gap-4 ${i > 0 ? "mt-10" : ""}`}
                 >
-                  <div className="mt-[53px] hoverable max-sm:mt-[0px]">
-                    {pathname === "/en" || pathname === "/da" ? (
-                      <MdHomeFilled className="w-[90px] h-[90px] m-auto max-sm:w-[50px] max-sm:mt-[5px]" />
-                    ) : (
-                      <>
-                        {" "}
-                        <span className="block text-[55px] font-bold hoverable max-sm:text-[30px] max-sm:mt-[25px]">
-                          Ho
-                        </span>
-                        <span className="block text-[22px] hoverable max-sm:text-[15px]">
-                          {h("home")}
-                        </span>
-                      </>
-                    )}
-                  </div>
-                </MotionLink>
-                {/* about */}
-                <MotionLink
-                  href={`/${locale}/about`}
-                  aria-label={h("about")}
-                  aria-current={pathname === "/en/about" || pathname === "/da/about" ? "page" : undefined}
-                  className={`block hover:no-underline focus-visible:outline focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-[#F97316] dark:focus-visible:outline-[#00ce59] w-[190px] h-[190px] border-4 border-solid border-[#ffffff] z-30 relative text-center hoverable max-sm:w-[100px] max-sm:h-[100px] max-sm:border-4 ${
-                    pathname === "/en/about" || pathname === "/da/about"
-                      ? "bg-[#F97316] dark:bg-[#00ce59] border-none"
-                      : ""
-                  }`}
-                  initial={{ scale: 0, opacity: "0%" }}
-                  animate={{ scale: 1, opacity: "100%" }}
-                  exit={{ scale: 0, opacity: "0%" }}
-                  transition={{ duration: 0.3, ease: "easeInOut" }}
-                  whileHover={{
-                    backgroundColor:
-                      currentTheme === "light" ? "#F97316" : "#00ce59",
-                    borderColor:
-                      currentTheme === "light" ? "#F97316" : "#00ce59",
-                    transition: { duration: 0.2, ease: "linear" },
-                  }}
-                  onClick={() => setIsMenuOpen(false)}
-                >
-                  <div className="mt-[53px] hoverable max-sm:mt-[0px]">
-                    {pathname === "/en/about" || pathname === "/da/about" ? (
-                      <IoIosInformationCircleOutline className="w-[90px] h-[90px] m-auto max-sm:w-[50px] max-sm:mt-[5px]" />
-                    ) : (
-                      <>
-                        {" "}
-                        <span className="block text-[55px] font-bold hoverable max-sm:text-[30px] max-sm:mt-[25px]">
-                          Ab
-                        </span>
-                        <span className="block text-[22px] hoverable max-sm:text-[15px]">
-                          {h("about")}
-                        </span>
-                      </>
-                    )}
-                  </div>
-                </MotionLink>
-                {/* project */}
-                <MotionLink
-                  href={`/${locale}/project`}
-                  aria-label={h("project")}
-                  aria-current={pathname === "/en/project" || pathname === "/da/project" ? "page" : undefined}
-                  className={`block hover:no-underline focus-visible:outline focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-[#F97316] dark:focus-visible:outline-[#00ce59] w-[190px] h-[190px] border-4 border-solid border-[#ffffff] z-30 relative text-center hoverable max-sm:w-[100px] max-sm:h-[100px] max-sm:border-4 ${
-                    pathname === "/en/project" || pathname === "/da/project"
-                      ? "bg-[#F97316] dark:bg-[#00ce59] border-none"
-                      : ""
-                  }`}
-                  initial={{ scale: 0, opacity: "0%" }}
-                  animate={{ scale: 1, opacity: "100%" }}
-                  exit={{ scale: 0, opacity: "0%" }}
-                  transition={{ duration: 0.1, ease: "easeInOut" }}
-                  whileHover={{
-                    backgroundColor:
-                      currentTheme === "light" ? "#F97316" : "#00ce59",
-                    borderColor:
-                      currentTheme === "light" ? "#F97316" : "#00ce59",
-                    transition: { duration: 0.2, ease: "linear" },
-                  }}
-                  onClick={() => setIsMenuOpen(false)}
-                >
-                  <div className="mt-[53px] hoverable max-sm:mt-[0px]">
-                    {pathname === "/en/project" ||
-                    pathname === "/da/project" ? (
-                      <FaCode className="w-[90px] h-[90px] m-auto max-sm:w-[50px] max-sm:mt-[5px]" />
-                    ) : (
-                      <>
-                        {" "}
-                        <span className="block text-[55px] font-bold hoverable max-sm:text-[30px] max-sm:mt-[25px]">
-                          Pr
-                        </span>
-                        <span className="block text-[22px] hoverable max-sm:text-[15px]">
-                          {h("project")}
-                        </span>
-                      </>
-                    )}
-                  </div>
-                </MotionLink>
-              </div>
-              <div className="flex items-center justify-center w-full mt-10 gap-10 max-sm:gap-4">
-                {/* resume */}
-                <motion.a
-                  href="/CV.pdf"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={h("resume")}
-                  className={`block hover:no-underline focus-visible:outline focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-[#F97316] dark:focus-visible:outline-[#00ce59] w-[190px] h-[190px] border-4 border-solid border-[#ffffff] z-30 relative text-center hoverable max-sm:w-[100px] max-sm:h-[100px] max-sm:border-4 ${
-                    pathname === "/en/resume" || pathname === "/da/resume"
-                      ? "bg-[#F97316] dark:bg-[#00ce59] border-none"
-                      : ""
-                  }`}
-                  initial={{ scale: 0, opacity: "0%" }}
-                  animate={{ scale: 1, opacity: "100%" }}
-                  exit={{ scale: 0, opacity: "0%" }}
-                  transition={{ duration: 0.5, ease: "easeInOut" }}
-                  whileHover={{
-                    backgroundColor:
-                      currentTheme === "light" ? "#F97316" : "#00ce59",
-                    borderColor:
-                      currentTheme === "light" ? "#F97316" : "#00ce59",
-                    transition: { duration: 0.2, ease: "linear" },
-                  }}
-                  onClick={() => setIsMenuOpen(false)}
-                >
-                  <div className="mt-[53px] hoverable max-sm:mt-[0px]">
-                    {pathname === "/en/resume" || pathname === "/da/resume" ? (
-                      <PiReadCvLogo className="w-[90px] h-[90px] m-auto max-sm:w-[50px] max-sm:mt-[5px]" />
-                    ) : (
-                      <>
-                        {" "}
-                        <span className="block text-[55px] font-bold hoverable max-sm:text-[30px] max-sm:mt-[25px]">
-                          Re
-                        </span>
-                        <span className="block text-[22px] hoverable max-sm:text-[15px]">
-                          {h("resume")}
-                        </span>
-                      </>
-                    )}
-                  </div>
-                </motion.a>
-                {/* contact */}
-                <MotionLink
-                  href={`/${locale}/contact`}
-                  aria-label={h("contact")}
-                  aria-current={pathname === "/en/contact" || pathname === "/da/contact" ? "page" : undefined}
-                  className={`block hover:no-underline focus-visible:outline focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-[#F97316] dark:focus-visible:outline-[#00ce59] w-[190px] h-[190px] border-4 border-solid border-[#ffffff] z-30 relative text-center hoverable max-sm:w-[100px] max-sm:h-[100px] max-sm:border-4 ${
-                    pathname === "/en/contact" || pathname === "/da/contact"
-                      ? "bg-[#F97316] dark:bg-[#00ce59] border-none"
-                      : ""
-                  }`}
-                  initial={{ scale: 0, opacity: "0%" }}
-                  animate={{ scale: 1, opacity: "100%" }}
-                  exit={{ scale: 0, opacity: "0%" }}
-                  transition={{ duration: 0, ease: "easeInOut" }}
-                  whileHover={{
-                    backgroundColor:
-                      currentTheme === "light" ? "#F97316" : "#00ce59",
-                    borderColor:
-                      currentTheme === "light" ? "#F97316" : "#00ce59",
-                    transition: { duration: 0.2, ease: "linear" },
-                  }}
-                  onClick={() => setIsMenuOpen(false)}
-                >
-                  <div className="mt-[53px] hoverable max-sm:mt-[0px]">
-                    {pathname === "/en/contact" ||
-                    pathname === "/da/contact" ? (
-                      <IoMdContact className="w-[90px] h-[90px] m-auto max-sm:w-[50px] max-sm:mt-[5px]" />
-                    ) : (
-                      <>
-                        {" "}
-                        <span className="block text-[55px] font-bold hoverable max-sm:text-[30px] max-sm:mt-[25px]">
-                          Co
-                        </span>
-                        <span className="block text-[22px] hoverable max-sm:text-[15px]">
-                          {h("contact")}
-                        </span>
-                      </>
-                    )}
-                  </div>
-                </MotionLink>
-              </div>
+                  {row.map((item) => (
+                    <MenuTile
+                      key={item.id}
+                      item={item}
+                      hoverColor={
+                        currentTheme === "light" ? "#F97316" : "#00ce59"
+                      }
+                      onSelect={() => setIsMenuOpen(false)}
+                    />
+                  ))}
+                </div>
+              ))}
             </div>
           </div>
         )}
