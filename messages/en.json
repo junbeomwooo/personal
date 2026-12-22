@@ -39,6 +39,74 @@
     "ogAlt": "Junbeom Woo's portfolio: terminal-style home screen"
   },
 
+  "About": {
+    "bio": [
+      "I am a full-stack developer based in Copenhagen. I bring a strong technical foundation across frontend and backend, along with UI/UX skills from my design background. This helps me bridge the gap between engineering and design and build intuitive, scalable solutions.",
+      "I am driven by passion and love tackling new projects while ensuring my work meets high standards.",
+      "Moreover, I am positive, friendly, and dedicated to exploring my limits and going beyond them."
+    ],
+    "experience": [
+      {
+        "title": "Spuddle, Denmark",
+        "role": "Full-Stack Developer",
+        "period": "March 2026 - Present",
+        "items": [
+          "Own features end-to-end across React Native and Hono/Cloudflare D1",
+          "Build multiple interactive question types across UI and backend schema",
+          "Build REST APIs and type-safe schemas, keeping frontend and backend in sync",
+          "Configure staging and TestFlight deployment for the mobile app",
+          "Migrate the mobile test suite to Jest, establishing testing setup for shared logic"
+        ]
+      },
+      {
+        "role": "Frontend Developer Intern",
+        "period": "December 2025 - March 2026",
+        "items": [
+          "Developed reusable components and custom hooks for maintainable code",
+          "Built core app UI and screens with React Native and TypeScript"
+        ]
+      },
+      {
+        "title": "Inværse Social ApS, Denmark",
+        "role": "Frontend Developer Intern",
+        "period": "September 2025 - November 2025",
+        "items": [
+          "Led the initial app migration to Flutter, architecting the system from the ground up",
+          "Designed the mobile UI and built core application features"
+        ]
+      }
+    ],
+    "education": [
+      {
+        "title": "Ezen Academy, Full Stack (JavaScript) Web Developer (FrontEnd & BackEnd)",
+        "period": "August 2022 - January 2023 (920hr / 115days)",
+        "items": [
+          "Front End Programming",
+          "Server Programming",
+          "JavaScript Programming",
+          "Database",
+          "Building a Developer Environment",
+          "Building a Linux Server System",
+          "Applied Programming"
+        ]
+      },
+      {
+        "title": "Bachelor of Visual Design, Jangan University, South Korea",
+        "period": "March 2016 - February 2022",
+        "items": [
+          "Web Design",
+          "Advertisement Design",
+          "Brand Design",
+          "Character Design",
+          "Editorial Design",
+          "Capstone Design",
+          "Package Design",
+          "3D Studio Design"
+        ]
+      }
+    ]
+  },
+
   "Projects": {
     "spuddle": "A gamified app that teaches Microsoft Excel through bite-sized, interactive lessons. I started as a frontend intern and now work full-stack across the Expo app and the Hono backend on Cloudflare: interactive question types, type-safe REST APIs, and Jest tests. I also helped ship it to the App Store and Google Play.",
     "weather": "A cross-platform weather app for iOS and Android, built with React Native and Expo. It provides current, hourly, and daily forecasts. The app automatically adjusts its theme according to local sunrise and sunset times, allows users to save their favorite cities, and view them on a map with detailed weather information.",

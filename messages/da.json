@@ -39,6 +39,74 @@
     "ogAlt": "Junbeom Woos portfolio: forside i terminalstil"
   },
 
+  "About": {
+    "bio": [
+      "Jeg er full-stack-udvikler baseret i København. Jeg bringer et solidt teknisk fundament på tværs af frontend og backend samt UI/UX-færdigheder fra min designbaggrund. Dette hjælper mig med at bygge bro mellem engineering og design og skabe intuitive, skalerbare løsninger.",
+      "Jeg drives af passion og elsker at tage nye projekter op, samtidig med at jeg sikrer, at mit arbejde lever op til høje standarder.",
+      "Derudover er jeg positiv, venlig og dedikeret til at udforske mine grænser og gå ud over dem."
+    ],
+    "experience": [
+      {
+        "title": "Spuddle, Danmark",
+        "role": "Full-Stack-udvikler",
+        "period": "Marts 2026 - Nu",
+        "items": [
+          "Ejer features end-to-end på tværs af React Native og Hono/Cloudflare D1",
+          "Bygger flere interaktive spørgsmålstyper på tværs af UI og backend-skema",
+          "Bygger REST API’er og type-sikre skemaer og holder frontend og backend synkroniseret",
+          "Konfigurerer staging- og TestFlight-deployment til mobilappen",
+          "Migrerede mobil-testsuiten til Jest og etablerede testopsætning for delt logik"
+        ]
+      },
+      {
+        "role": "Frontend-udvikler Praktikant",
+        "period": "December 2025 - Marts 2026",
+        "items": [
+          "Udviklede genanvendelige komponenter og custom hooks for vedligeholdelig kode",
+          "Byggede app-UI og skærme med React Native og TypeScript"
+        ]
+      },
+      {
+        "title": "Inværse Social ApS, Danmark",
+        "role": "Frontend Udvikler Praktikant",
+        "period": "September 2025 - November 2025",
+        "items": [
+          "Ledede den indledende app-migration til Flutter og arkitekturerede systemet fra bunden",
+          "Designede mobil-UI og udviklede kernefunktioner i applikationen"
+        ]
+      }
+    ],
+    "education": [
+      {
+        "title": "Ezen Academy, Full Stack (JavaScript) Webudvikler (Frontend & Backend)",
+        "period": "August 2022 - Januar 2023 (920 timer / 115 dage)",
+        "items": [
+          "Frontend Programmering",
+          "Server Programmering",
+          "JavaScript Programmering",
+          "Database",
+          "Oprettelse af udviklingsmiljø",
+          "Oprettelse af Linux Server System",
+          "Anvendt Programmering"
+        ]
+      },
+      {
+        "title": "Bachelor i Visuel Design, Jangan Universitet, Sydkorea",
+        "period": "Marts 2016 - Februar 2022",
+        "items": [
+          "Webdesign",
+          "Reklame Design",
+          "Brand Design",
+          "Karakter Design",
+          "Editorial Design",
+          "Capstone Design",
+          "Pakningsdesign",
+          "3D Studio Design"
+        ]
+      }
+    ]
+  },
+
   "Projects": {
     "spuddle": "En gamificeret app, der lærer Microsoft Excel gennem korte, interaktive lektioner. Jeg startede som frontend-praktikant og arbejder nu full-stack på tværs af Expo-appen og Hono-backenden på Cloudflare: interaktive spørgsmålstyper, typesikre REST API'er og Jest-tests. Jeg hjalp også med at udgive den i App Store og Google Play.",
     "weather": "En tværplatforms-vejrapp til iOS og Android, bygget med React Native og Expo. Den giver aktuelle, time-for-time og daglige vejrudsigter. Appen justerer automatisk sit tema i henhold til lokal solopgang og solnedgang, og brugere kan gemme deres foretrukne byer og se dem på et kort med detaljerede vejrdata.",
