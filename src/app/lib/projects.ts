@@ -3,7 +3,7 @@
 
 export type ProjectLink = {
   href: string;
-  // true: open in a new tab (window.open); false: navigate this tab (router.push)
+  // true: open in a new tab; false: open in this tab
   newTab: boolean;
 };
 

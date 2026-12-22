@@ -3,7 +3,6 @@
 import { motion } from "framer-motion";
 import Image from "next/image";
 import { useTranslations } from "next-intl";
-import { useRouter } from "next/navigation";
 import { Switch } from "@headlessui/react";
 
 import { LuSunMedium } from "react-icons/lu";
@@ -33,30 +32,27 @@ export default function ProjectSlide({
   onToggleMode,
 }: Props) {
   const t = useTranslations("Projects");
-  const router = useRouter();
-
-  const open = ({ href, newTab }: ProjectLink) => {
-    if (newTab) window.open(href);
-    else router.push(href);
-  };
+  // real links, so right-click, middle-click and the status bar URL work
+  const linkProps = ({ href, newTab }: ProjectLink) =>
+    newTab ? { href, target: "_blank", rel: "noopener noreferrer" } : { href };
 
   const { image } = project;
 
   return (
     <div className="w-full h-auto block xl:flex justify-between gap-[60px] py-4 xl:py-14 px-10 sm:px-20 items-center">
       {/* photo */}
-      <motion.div
+      <motion.a
+        {...linkProps(project.imageLink)}
         {...scaleIn(active)}
-        className="w-full xl:w-1/2 h-auto hoverable hover:opacity-80"
+        className="block w-full xl:w-1/2 h-auto hoverable hover:opacity-80"
       >
         <Image
           src={image.dark && mode !== "light" ? image.dark : image.light}
           alt={project.name}
           width={3000}
           height={2000}
-          onClick={() => open(project.imageLink)}
         />
-      </motion.div>
+      </motion.a>
 
       <div className="w-full xl:w-1/2 mt-4 sm:mt-6 xl:mt-0">
         <motion.div
@@ -116,10 +112,10 @@ export default function ProjectSlide({
         {/* buttons */}
         <div className="flex justify-between mt-6 sm:mt-11 gap-10">
           {project.buttons.map((button) => (
-            <motion.button
+            <motion.a
               key={button.label}
-              className="bg-none w-1/2 py-3 text-orange-500 font-medium border-2 border-solid border-orange-500 hover:no-underline hoverable hover:bg-orange-500 hover:text-white hover:dark:text-white dark:border-green-500 dark:text-green-500 hover:dark:bg-green-500 text-[13px] sm:text-base"
-              onClick={() => open(button)}
+              {...linkProps(button)}
+              className="text-center bg-none w-1/2 py-3 text-orange-500 font-medium border-2 border-solid border-orange-500 hover:no-underline hoverable hover:bg-orange-500 hover:text-white hover:dark:text-white dark:border-green-500 dark:text-green-500 hover:dark:bg-green-500 text-[13px] sm:text-base"
               {...scaleIn(active)}
               whileHover={{
                 scale: 1.05,
@@ -127,7 +123,7 @@ export default function ProjectSlide({
               }}
             >
               {button.label}
-            </motion.button>
+            </motion.a>
           ))}
         </div>
       </div>
