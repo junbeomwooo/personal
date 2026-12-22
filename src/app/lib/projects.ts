@@ -154,7 +154,7 @@ export const projects: Project[] = [
     heading: "NMP",
     name: "NMP(Next Movie Project)",
     period: "May 2024 - Jul 2024",
-    image: { light: "/nmp.png" },
+    image: { light: "/nmp.jpg" },
     imageLink: { href: "https://nmp-mini-project.vercel.app/", newTab: false },
     skills: ["Next.js", "TypeScript", "Vercel", "GitHub"],
     buttons: [
