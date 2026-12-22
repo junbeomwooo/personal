@@ -60,7 +60,7 @@ export default function About() {
     { skill: "TYPESCRIPT & JAVASCRIPT", percentage: 90 },
     { skill: "NEXT.JS", percentage: 80 },
     { skill: "NODE.JS (HONO, EXPRESS)", percentage: 80 },
-    { skill: "SQL (POSTGRESQL, MYSQL)", percentage: 80 },
+    { skill: "SQL (SQLITE, MYSQL)", percentage: 80 },
     { skill: "DART & FLUTTER", percentage: 70 },
   ];
 
@@ -319,7 +319,7 @@ export default function About() {
                             <div className="flex flex-wrap gap-3 font-light">
                               <h4>
                                 · Own features end-to-end across React Native
-                                and Hono/PostgreSQL
+                                and Hono/Cloudflare D1
                               </h4>
                               <h4>
                                 · Build multiple interactive question types
@@ -342,7 +342,7 @@ export default function About() {
                             <div className="flex flex-wrap gap-3 font-light">
                               <h4>
                                 · Ejer features end-to-end på tværs af React
-                                Native og Hono/PostgreSQL
+                                Native og Hono/Cloudflare D1
                               </h4>
                               <h4>
                                 · Bygger flere interaktive spørgsmålstyper på
