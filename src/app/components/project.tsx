@@ -1,7 +1,7 @@
 "use client";
 
 import { AnimatePresence } from "framer-motion";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useTheme } from "next-themes";
 
 import { Swiper, SwiperSlide } from "swiper/react";
@@ -15,6 +15,7 @@ import { A11y, Keyboard, Navigation } from "swiper/modules";
 import ShuffleText from "./shuffleText";
 import ProjectSlide from "./projectSlide";
 import { projects } from "@/app/lib/projects";
+import { useFitBelowHeader } from "@/app/lib/useFitBelowHeader";
 
 export default function Project() {
   // index of the slide in view
@@ -32,12 +33,23 @@ export default function Project() {
   const [override, setOverride] = useState<"light" | "dark">();
   const mode = override ?? (mounted ? resolvedTheme : undefined);
 
+  // on short screens, start below the header and shrink to fit
+  const containerRef = useRef<HTMLDivElement>(null);
+  const boxRef = useRef<HTMLDivElement>(null);
+  useFitBelowHeader(containerRef, boxRef);
+
   return (
     <AnimatePresence>
       {/* Container */}
-      <div className="w-full h-screen flex md:px-10 lg:px-40 xl:px-20 2xl:px-40 items-center relative">
+      <div
+        ref={containerRef}
+        className="w-full h-screen flex md:px-10 lg:px-40 xl:px-20 2xl:px-40 items-center relative"
+      >
         {/* Box */}
-        <div className="w-full h-auto scale-90 sm:scale-[80%] xl:scale-100">
+        <div
+          ref={boxRef}
+          className="w-full h-auto scale-90 sm:scale-[80%] xl:scale-100"
+        >
           <div className="flex items-end px-6 ">
             <h2 className="text-[20px] sm:text-[28px] md:text-[30px] xl:text-[40px] mr-4 text-[#8c1490] font-mono font-normal ">
               function
