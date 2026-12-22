@@ -1,8 +1,9 @@
 "use client";
 
-import type { ReactNode } from "react";
+import { useRef, type ReactNode } from "react";
 import { motion } from "framer-motion";
 import ShuffleText from "./shuffleText";
+import { useFitBelowHeader } from "@/app/lib/useFitBelowHeader";
 
 type Props = {
   // shown in the "function TITLE( ) {" heading
@@ -16,6 +17,9 @@ type Props = {
   children: ReactNode;
 };
 
+const TITLE =
+  "text-[20px] sm:text-[28px] md:text-[30px] xl:text-[40px] text-orange-500 dark:text-[#88ff69] font-mono font-normal mt-10";
+
 // The frame every /about slide shares: function TITLE( ) { children }
 export default function AboutSlide({
   title,
@@ -24,9 +28,20 @@ export default function AboutSlide({
   photo,
   children,
 }: Props) {
+  // on short screens, start below the header and shrink to fit
+  const containerRef = useRef<HTMLDivElement>(null);
+  const boxRef = useRef<HTMLDivElement>(null);
+  useFitBelowHeader(containerRef, boxRef);
+
   return (
-    <div className="flex items-center justify-center h-screen">
-      <div className="w-full h-auto block xl:flex px-6 md:px-10 lg:px-40 justify-center items-center">
+    <div
+      ref={containerRef}
+      className="flex items-center justify-center h-screen"
+    >
+      <div
+        ref={boxRef}
+        className="w-full h-auto block xl:flex px-6 md:px-10 lg:px-40 justify-center items-center"
+      >
         {photo && (
           <motion.img
             src={photo}
@@ -44,10 +59,16 @@ export default function AboutSlide({
             <h2 className="text-[20px] sm:text-[28px] md:text-[30px] xl:text-[40px] mr-4 text-[#8c1490] font-mono font-normal ">
               function
             </h2>
-            {active && (
-              <h1 className="text-[20px] sm:text-[28px] md:text-[30px] xl:text-[40px] text-orange-500 dark:text-[#88ff69] font-mono font-normal mt-10">
+            {active ? (
+              <h1 className={TITLE}>
                 <ShuffleText content={title} />( ) {"{"}
               </h1>
+            ) : (
+              // an invisible stand-in of the same size, so the slide is as tall
+              // before it arrives as after (the real title shuffles in on arrival)
+              <div aria-hidden="true" className={`${TITLE} invisible`}>
+                {title}( ) {"{"}
+              </div>
             )}
           </div>
 
