@@ -39,7 +39,7 @@ Moreover, in the portfolio section, you can find various projects I created as p
 ├── public
 │   ├── logo.png
 │   ├── og.png
-│   ├── nmp.png
+│   ├── nmp.jpg
 │   ├── CV.pdf
 │   │       .
 │   │       .

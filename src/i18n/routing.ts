@@ -6,7 +6,11 @@ export const routing = defineRouting({
   locales: ['en', 'da'],
  
   // Used when no locale matches
-  defaultLocale: 'en'
+  defaultLocale: 'en',
+
+  // No hreflang Link header: the page <head> already lists the languages,
+  // and the header pointed x-default at "/", which only redirects
+  alternateLinks: false
 });
  
 // Lightweight wrappers around Next.js' navigation APIs

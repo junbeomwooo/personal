@@ -3,7 +3,7 @@
 
 export type ProjectLink = {
   href: string;
-  // true: open in a new tab (window.open); false: navigate this tab (router.push)
+  // true: open in a new tab; false: open in this tab
   newTab: boolean;
 };
 
@@ -154,7 +154,7 @@ export const projects: Project[] = [
     heading: "NMP",
     name: "NMP(Next Movie Project)",
     period: "May 2024 - Jul 2024",
-    image: { light: "/nmp.png" },
+    image: { light: "/nmp.jpg" },
     imageLink: { href: "https://nmp-mini-project.vercel.app/", newTab: false },
     skills: ["Next.js", "TypeScript", "Vercel", "GitHub"],
     buttons: [

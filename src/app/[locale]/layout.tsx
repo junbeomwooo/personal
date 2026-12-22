@@ -75,7 +75,12 @@ export default async function RootLayout({
   const showIntro = !cookies().has(INTRO_COOKIE);
 
   return (
-    <html lang={locale} className={jetbrainsMono.variable}>
+    <html
+      lang={locale}
+      className={jetbrainsMono.variable}
+      // next-themes sets the theme class on <html> before React loads
+      suppressHydrationWarning
+    >
       <body>
         <script
           type="application/ld+json"

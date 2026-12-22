@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { useLocale } from "next-intl";
 import { useTranslations } from "next-intl";
 
@@ -9,9 +9,16 @@ import { FaLinkedin } from "react-icons/fa";
 import { IoIosMail } from "react-icons/io";
 import { AiFillInstagram } from "react-icons/ai";
 import { motion } from "framer-motion";
+import { useFitBelowHeader } from "@/app/lib/useFitBelowHeader";
 
 export default function Contact() {
   const [loading, setLoading] = useState(false);
+
+  // on short screens, start below the header and shrink to fit
+  const containerRef = useRef<HTMLDivElement>(null);
+  const boxRef = useRef<HTMLDivElement>(null);
+  useFitBelowHeader(containerRef, boxRef);
+
   const locale = useLocale();
 
   const c = useTranslations("Contact");
@@ -80,9 +87,12 @@ export default function Contact() {
   };
 
   return (
-    <div className="w-full h-screen flex md:px-10 lg:px-40 xl:px-20 2xl:px-40 items-center relative">
+    <div
+      ref={containerRef}
+      className="w-full h-screen flex md:px-10 lg:px-40 xl:px-20 2xl:px-40 items-center relative"
+    >
       {/* message */}
-      <div className="w-full px-6 md:px-10 lg:px-40 ">
+      <div ref={boxRef} className="w-full px-6 md:px-10 lg:px-40 ">
         <motion.h1
           className="text-center text-[32px] lg:text-[50px] text-orange-500 dark:text-[#88ff69] font-semibold"
           initial={{ scale: 0 }}
