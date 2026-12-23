@@ -78,6 +78,7 @@ Moreover, in the portfolio section, you can find various projects I created as p
 │   │   │   ├── mainContent.tsx
 │   │   │   ├── menuTile.tsx
 │   │   │   ├── otherTech.tsx
+│   │   │   ├── pageLoading.tsx
 │   │   │   ├── project.tsx
 │   │   │   ├── projectSlide.tsx
 │   │   │   ├── secondBackground.tsx
