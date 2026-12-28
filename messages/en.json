@@ -49,7 +49,7 @@
       {
         "title": "Spuddle, Denmark",
         "role": "Full-Stack Developer",
-        "period": "March 2026 - Present",
+        "period": "Mar 2026 - Present",
         "items": [
           "Develop features end-to-end across the mobile app, backend and database",
           "Build mobile UI with React Native and REST APIs with TypeScript and Hono",
@@ -60,7 +60,7 @@
       },
       {
         "role": "Frontend Developer Intern",
-        "period": "December 2025 - March 2026",
+        "period": "Dec 2025 - Mar 2026",
         "items": [
           "Developed reusable components and custom hooks for maintainable code",
           "Built core app UI and screens with React Native and TypeScript"
@@ -69,7 +69,7 @@
       {
         "title": "Inværse Social ApS, Denmark",
         "role": "Mobile Developer Intern",
-        "period": "September 2025 - November 2025",
+        "period": "Sep 2025 - Nov 2025",
         "items": [
           "Led the initial app migration to Flutter and architected the system from scratch",
           "Designed and implemented the mobile UI and core application features"
@@ -79,7 +79,7 @@
     "education": [
       {
         "title": "Ezen Academy, Full Stack (JavaScript) Web Developer (FrontEnd & BackEnd)",
-        "period": "August 2022 - January 2023 (920hr / 115days)",
+        "period": "Aug 2022 - Jan 2023 (920hr / 115days)",
         "items": [
           "Front End Programming",
           "Server Programming",
@@ -92,7 +92,7 @@
       },
       {
         "title": "Bachelor of Visual Design, Jangan University, South Korea",
-        "period": "March 2016 - February 2022",
+        "period": "Mar 2016 - Feb 2022",
         "items": [
           "Web Design",
           "Advertisement Design",

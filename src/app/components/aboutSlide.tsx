@@ -18,7 +18,7 @@ type Props = {
 };
 
 const TITLE =
-  "text-[20px] sm:text-[28px] md:text-[30px] xl:text-[40px] text-orange-500 dark:text-[#88ff69] font-mono font-normal mt-10";
+  "text-[20px] [@media(max-width:359px)]:text-[17px] sm:text-[28px] md:text-[30px] xl:text-[40px] text-orange-500 dark:text-[#88ff69] font-mono font-normal mt-10";
 
 // The frame every /about slide shares: function TITLE( ) { children }
 export default function AboutSlide({
@@ -56,7 +56,7 @@ export default function AboutSlide({
         )}
         <div className={className}>
           <div className="flex items-end">
-            <h2 className="text-[20px] sm:text-[28px] md:text-[30px] xl:text-[40px] mr-4 text-[#8c1490] font-mono font-normal ">
+            <h2 className="text-[20px] [@media(max-width:359px)]:text-[17px] sm:text-[28px] md:text-[30px] xl:text-[40px] mr-4 text-[#8c1490] font-mono font-normal ">
               function
             </h2>
             {active ? (
@@ -75,7 +75,7 @@ export default function AboutSlide({
           {children}
 
           <motion.h1
-            className="text-[20px] sm:text-[28px] md:text-[30px] text-orange-500 dark:text-[#88ff69] font-mono font-bold xl:text-[40px]"
+            className="text-[20px] [@media(max-width:359px)]:text-[17px] sm:text-[28px] md:text-[30px] text-orange-500 dark:text-[#88ff69] font-mono font-bold xl:text-[40px]"
             initial={{ opacity: 0, y: "-35%" }}
             animate={{ opacity: active ? 1 : 0, y: active ? "0%" : "-35%" }}
             transition={{ duration: 0.5, ease: "linear" }}
