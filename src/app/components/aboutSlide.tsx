@@ -55,7 +55,8 @@ export default function AboutSlide({
           />
         )}
         <div className={className}>
-          <div className="flex items-end">
+          {/* xl:whitespace-nowrap: a long title may run past a narrow column (Skills) */}
+          <div className="flex items-end xl:whitespace-nowrap">
             <h2 className="text-[20px] [@media(max-width:359px)]:text-[17px] sm:text-[28px] md:text-[30px] xl:text-[40px] mr-4 text-[#8c1490] font-mono font-normal ">
               function
             </h2>
