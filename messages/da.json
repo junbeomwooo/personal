@@ -51,11 +51,11 @@
         "role": "Full-Stack-udvikler",
         "period": "Marts 2026 - Nu",
         "items": [
-          "Ejer features end-to-end på tværs af React Native og Hono/Cloudflare D1",
-          "Bygger flere interaktive spørgsmålstyper på tværs af UI og backend-skema",
-          "Bygger REST API’er og type-sikre skemaer og holder frontend og backend synkroniseret",
-          "Konfigurerer staging- og TestFlight-deployment til mobilappen",
-          "Migrerede mobil-testsuiten til Jest og etablerede testopsætning for delt logik"
+          "Udvikler features end-to-end på tværs af mobilapp, backend og database",
+          "Bygger mobil-UI med React Native og REST API’er med TypeScript og Hono",
+          "Designer datamodeller og interaktive læringsfunktioner",
+          "Udgiver og vedligeholder appen i App Store og Google Play",
+          "Forbedrer appsikkerhed, fejlovervågning og automatiserede tests"
         ]
       },
       {
@@ -68,11 +68,11 @@
       },
       {
         "title": "Inværse Social ApS, Danmark",
-        "role": "Frontend Udvikler Praktikant",
+        "role": "Mobiludvikler Praktikant",
         "period": "September 2025 - November 2025",
         "items": [
           "Ledede den indledende app-migration til Flutter og arkitekturerede systemet fra bunden",
-          "Designede mobil-UI og udviklede kernefunktioner i applikationen"
+          "Designede og implementerede mobil-UI og appens kernefunktioner"
         ]
       }
     ],
@@ -108,9 +108,9 @@
   },
 
   "Projects": {
-    "spuddle": "En gamificeret app, der lærer Microsoft Excel gennem korte, interaktive lektioner. Jeg startede som frontend-praktikant og arbejder nu full-stack på tværs af Expo-appen og Hono-backenden på Cloudflare: interaktive spørgsmålstyper, typesikre REST API'er og Jest-tests. Jeg hjalp også med at udgive den i App Store og Google Play.",
+    "spuddle": "En gamificeret app, der lærer Microsoft Excel gennem korte, interaktive lektioner. Jeg startede som frontend-praktikant og arbejder nu full-stack på tværs af Expo-appen og Hono-backenden på Cloudflare: interaktive spørgsmålstyper, typesikre REST API'er og Jest-tests. Jeg stod også for Android-udgivelsen og bidrog til iOS-lanceringen.",
     "weather": "En tværplatforms-vejrapp til iOS og Android, bygget med React Native og Expo. Den giver aktuelle, time-for-time og daglige vejrudsigter. Appen justerer automatisk sit tema i henhold til lokal solopgang og solnedgang, og brugere kan gemme deres foretrukne byer og se dem på et kort med detaljerede vejrdata.",
-    "fotbold": "Denne hjemmeside bruger API-Football platformen til at levere live fodboldresultater og information om kampe, spillere, hold og ligaer. Den understøtter engelsk, dansk og koreansk, og tilbyder både mørk og lys tema for en optimeret brugeroplevelse. Inspireret af FotMob tilbyder den omfattende og tilgængelig fodbolddata.",
+    "fotbold": "Denne hjemmeside bruger API-Football platformen til at levere live fodboldresultater og information om kampe, spillere, hold og ligaer. Den understøtter engelsk, dansk og koreansk, og tilbyder både mørkt og lyst tema for en optimeret brugeroplevelse. Inspireret af FotMob tilbyder den omfattende og tilgængelig fodbolddata.",
     "unico": "Jeg har oprettet et virtuelt brand ved navn ‘UNICO’, der specialiserer sig i at sælge solbriller og briller gennem en responsiv hjemmeside. Siden sikrer smidig kommunikation mellem kunder og data ved hjælp af en backend-server. Derudover implementerede jeg effektiv databehandling og hentning i dynamiske webapplikationer ved hjælp af MySQL.",
     "nmp": "Jeg udviklede et filmsite kaldet “NMP” som en del af et mini-projekt for at øve mig i Next.js. Sitet præsenterer populære, aktuelle film og tilbyder detaljerede oplysninger om hver film. Derudover indeholder det relaterede YouTube-videoer og anbefalinger til lignende film."
   }
