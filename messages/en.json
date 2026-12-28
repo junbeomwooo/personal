@@ -51,11 +51,11 @@
         "role": "Full-Stack Developer",
         "period": "March 2026 - Present",
         "items": [
-          "Own features end-to-end across React Native and Hono/Cloudflare D1",
-          "Build multiple interactive question types across UI and backend schema",
-          "Build REST APIs and type-safe schemas, keeping frontend and backend in sync",
-          "Configure staging and TestFlight deployment for the mobile app",
-          "Migrate the mobile test suite to Jest, establishing testing setup for shared logic"
+          "Develop features end-to-end across the mobile app, backend and database",
+          "Build mobile UI with React Native and REST APIs with TypeScript and Hono",
+          "Design data models and interactive learning features",
+          "Release and maintain the app on the App Store and Google Play",
+          "Improve app security, error monitoring and automated testing"
         ]
       },
       {
@@ -68,11 +68,11 @@
       },
       {
         "title": "Inværse Social ApS, Denmark",
-        "role": "Frontend Developer Intern",
+        "role": "Mobile Developer Intern",
         "period": "September 2025 - November 2025",
         "items": [
-          "Led the initial app migration to Flutter, architecting the system from the ground up",
-          "Designed the mobile UI and built core application features"
+          "Led the initial app migration to Flutter and architected the system from scratch",
+          "Designed and implemented the mobile UI and core application features"
         ]
       }
     ],
@@ -108,7 +108,7 @@
   },
 
   "Projects": {
-    "spuddle": "A gamified app that teaches Microsoft Excel through bite-sized, interactive lessons. I started as a frontend intern and now work full-stack across the Expo app and the Hono backend on Cloudflare: interactive question types, type-safe REST APIs, and Jest tests. I also helped ship it to the App Store and Google Play.",
+    "spuddle": "A gamified app that teaches Microsoft Excel through bite-sized, interactive lessons. I started as a frontend intern and now work full-stack across the Expo app and the Hono backend on Cloudflare: interactive question types, type-safe REST APIs, and Jest tests. I also led the Android release and contributed to the iOS launch.",
     "weather": "A cross-platform weather app for iOS and Android, built with React Native and Expo. It provides current, hourly, and daily forecasts. The app automatically adjusts its theme according to local sunrise and sunset times, allows users to save their favorite cities, and view them on a map with detailed weather information.",
     "fotbold": "This website uses the API-Football platform to provide real-time football scores and information on matches, players, teams, and leagues. It supports English, Danish, and Korean, with both dark and light themes for an optimized user experience. Inspired by FotMob, it offers comprehensive and accessible football data.",
     "unico": "I created a virtual brand named ‘UNICO’ specializing in selling sunglasses and eyeglasses through a responsive website. The site ensures smooth communication between clients and data with a backend server. Additionally, I implemented efficient data processing and retrieval in dynamic web applications using MySQL.",
