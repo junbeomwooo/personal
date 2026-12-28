@@ -12,7 +12,7 @@ import type { MenuItem } from "@/app/lib/menu";
 const MotionLink = motion.create(Link);
 
 const TILE =
-  "block hover:no-underline focus-visible:outline focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-[#F97316] dark:focus-visible:outline-[#00ce59] w-[190px] h-[190px] border-4 border-solid border-[#ffffff] z-30 relative text-center hoverable max-sm:w-[100px] max-sm:h-[100px] max-sm:border-4";
+  "block hover:no-underline focus-visible:outline focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-[#F97316] dark:focus-visible:outline-[#00ce59] w-[190px] h-[190px] border-4 border-solid border-[#ffffff] z-30 relative text-center hoverable max-sm:w-[100px] max-sm:h-[100px] max-sm:border-4 [@media(max-width:359px)]:w-[88px] [@media(max-width:359px)]:h-[88px]";
 
 type Props = {
   item: MenuItem;
@@ -49,12 +49,12 @@ export default function MenuTile({ item, hoverColor, onSelect }: Props) {
   } as const;
 
   const content = (
-    <div className="mt-[53px] hoverable max-sm:mt-[0px]">
+    <div className="mt-[53px] hoverable max-sm:mt-0 max-sm:h-full max-sm:flex max-sm:flex-col max-sm:justify-center">
       {current ? (
-        <Icon className="w-[90px] h-[90px] m-auto max-sm:w-[50px] max-sm:mt-[5px]" />
+        <Icon className="w-[90px] h-[90px] m-auto max-sm:w-[50px] max-sm:h-[50px]" />
       ) : (
         <>
-          <span className="block text-[55px] font-bold hoverable max-sm:text-[30px] max-sm:mt-[25px]">
+          <span className="block text-[55px] font-bold hoverable max-sm:text-[30px]">
             {item.abbr}
           </span>
           <span className="block text-[22px] hoverable max-sm:text-[15px]">

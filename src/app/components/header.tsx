@@ -59,7 +59,8 @@ export default function Header() {
       {/* data-site-header: pages measure it to stay clear of it */}
       <div
         data-site-header
-        className="fixed w-full mt-2 sm:mt-6 z-30 max-w-[1921px]"
+        // white while the menu is open: its dim layer is dark in both themes
+        className={`fixed w-full mt-2 sm:mt-6 z-30 max-w-[1921px] transition-colors duration-200 ${isMenuOpen ? "text-white" : ""}`}
       >
         <div className="flex justify-between items-center w-100vh mx-6 md:mx-10 lg:mx-20 ">
           {/* logo */}
@@ -207,7 +208,7 @@ export default function Header() {
               {menuRows.map((row, i) => (
                 <div
                   key={i}
-                  className={`flex items-center justify-center w-full gap-10 max-sm:gap-4 ${i > 0 ? "mt-10" : ""}`}
+                  className={`flex items-center justify-center w-full gap-10 max-sm:gap-4 [@media(max-width:359px)]:gap-3 ${i > 0 ? "mt-10" : ""}`}
                 >
                   {row.map((item) => (
                     <MenuTile
