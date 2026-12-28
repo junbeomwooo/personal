@@ -49,7 +49,7 @@
       {
         "title": "Spuddle, Danmark",
         "role": "Full-Stack-udvikler",
-        "period": "Marts 2026 - Nu",
+        "period": "Mar 2026 - Nu",
         "items": [
           "Udvikler features end-to-end på tværs af mobilapp, backend og database",
           "Bygger mobil-UI med React Native og REST API’er med TypeScript og Hono",
@@ -60,7 +60,7 @@
       },
       {
         "role": "Frontend-udvikler Praktikant",
-        "period": "December 2025 - Marts 2026",
+        "period": "Dec 2025 - Mar 2026",
         "items": [
           "Udviklede genanvendelige komponenter og custom hooks for vedligeholdelig kode",
           "Byggede app-UI og skærme med React Native og TypeScript"
@@ -69,7 +69,7 @@
       {
         "title": "Inværse Social ApS, Danmark",
         "role": "Mobiludvikler Praktikant",
-        "period": "September 2025 - November 2025",
+        "period": "Sep 2025 - Nov 2025",
         "items": [
           "Ledede den indledende app-migration til Flutter og arkitekturerede systemet fra bunden",
           "Designede og implementerede mobil-UI og appens kernefunktioner"
@@ -79,7 +79,7 @@
     "education": [
       {
         "title": "Ezen Academy, Full Stack (JavaScript) Webudvikler (Frontend & Backend)",
-        "period": "August 2022 - Januar 2023 (920 timer / 115 dage)",
+        "period": "Aug 2022 - Jan 2023 (920 timer / 115 dage)",
         "items": [
           "Frontend Programmering",
           "Server Programmering",
@@ -92,7 +92,7 @@
       },
       {
         "title": "Bachelor i Visuel Design, Jangan Universitet, Sydkorea",
-        "period": "Marts 2016 - Februar 2022",
+        "period": "Mar 2016 - Feb 2022",
         "items": [
           "Webdesign",
           "Reklame Design",
